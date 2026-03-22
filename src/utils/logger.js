@@ -33,6 +33,13 @@ function info(scope, message) {
   log("INFO", scope, message);
 }
 
+/**
+ * Logs a warning message.
+ *
+ * @param {string} scope - The subsystem label.
+ * @param {string} message - The message body.
+ * @returns {void}
+ */
 function warn(scope, message) {
-  return;
+  log("WARN", scope, message);
 }
