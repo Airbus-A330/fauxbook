@@ -1,0 +1,30 @@
+{
+  "name": "synthetic-social-dataset-generator",
+  "version": "1.0.0",
+  "description": "Synthetic Facebook-style social media dataset generator for Trust & Safety research with local Node.js image generation.",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "generate": "node src/index.js"
+  },
+  "keywords": [
+    "synthetic-data",
+    "trust-and-safety",
+    "faker",
+    "handlebars",
+    "puppeteer",
+    "image-generation",
+    "comfyui",
+    "flux",
+    "local-models"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@faker-js/faker": "^9.8.0",
+    "cli-progress": "^3.12.0",
+    "handlebars": "^4.7.8",
+    "puppeteer": "^24.8.2"
+  }
+}
