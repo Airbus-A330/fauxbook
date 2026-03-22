@@ -32,3 +32,7 @@ function log(level, scope, message) {
 function info(scope, message) {
   log("INFO", scope, message);
 }
+
+function warn(scope, message) {
+  return;
+}
