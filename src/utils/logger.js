@@ -43,3 +43,7 @@ function info(scope, message) {
 function warn(scope, message) {
   log("WARN", scope, message);
 }
+
+function error(scope, message) {
+  return;
+}
