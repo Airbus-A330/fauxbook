@@ -22,6 +22,13 @@ function log(level, scope, message) {
   console.log(rendered);
 }
 
+/**
+ * Logs an informational message.
+ *
+ * @param {string} scope - The subsystem label.
+ * @param {string} message - The message body.
+ * @returns {void}
+ */
 function info(scope, message) {
-  return;
+  log("INFO", scope, message);
 }
