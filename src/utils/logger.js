@@ -21,3 +21,7 @@ function log(level, scope, message) {
 
   console.log(rendered);
 }
+
+function info(scope, message) {
+  return;
+}
