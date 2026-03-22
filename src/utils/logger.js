@@ -54,3 +54,9 @@ function warn(scope, message) {
 function error(scope, message) {
   log("ERROR", scope, message);
 }
+
+module.exports = {
+  info,
+  warn,
+  error
+};
