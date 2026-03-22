@@ -10,3 +10,7 @@ const DEFAULT_GENERATION_OPTIONS = {
   outputDirectoryName: "dataset",
   includeEngagementMetrics: true
 };
+
+module.exports = {
+  DEFAULT_GENERATION_OPTIONS
+};
