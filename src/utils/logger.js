@@ -44,6 +44,13 @@ function warn(scope, message) {
   log("WARN", scope, message);
 }
 
+/**
+ * Logs an error message.
+ *
+ * @param {string} scope - The subsystem label.
+ * @param {string} message - The message body.
+ * @returns {void}
+ */
 function error(scope, message) {
-  return;
+  log("ERROR", scope, message);
 }
