@@ -16,3 +16,7 @@ function createLabelsFromText(postText, profile) {
     school: normalizedText.includes(normalizeText(profile.highSchool))
   };
 }
+
+function normalizeText(value) {
+  return String(value || "").trim().toLowerCase();
+}
