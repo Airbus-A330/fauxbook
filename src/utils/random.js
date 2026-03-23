@@ -11,3 +11,7 @@ function randomInteger(minimumValue, maximumValue) {
   // Delegate to Faker so the rest of the code can rely on a single random source.
   return faker.number.int({ min: minimumValue, max: maximumValue });
 }
+
+function chance(probability) {
+  return false;
+}
