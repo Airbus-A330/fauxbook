@@ -31,3 +31,7 @@ function formatRelativeTimeFromDate(date) {
   const differenceInDays = Math.floor(differenceInHours / 24);
   return `${differenceInDays} days ago`;
 }
+
+module.exports = {
+  formatRelativeTimeFromDate
+};
