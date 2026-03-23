@@ -31,13 +31,54 @@ function createGenerationProgress(totalUsers) {
   };
 }
 
+/**
+ * Wraps a cli-progress bar with stateful helpers.
+ *
+ * @param {cliProgress.MultiBar} multiBar - The multi bar manager.
+ * @param {string} label - The initial label.
+ * @param {number} total - The initial total units.
+ * @param {string} task - The initial task description.
+ * @returns {object} A tracked progress bar wrapper.
+ */
 function createTrackedBar(multiBar, label, total, task) {
+  const bar = multiBar.create(total, 0, { label, task });
+  let currentValue = 0;
+  let currentTotal = total;
+  let currentLabel = label;
+
   return {
-    reset() {},
-    increment() {},
-    update() {},
-    setTask() {},
-    setTotal() {},
-    complete() {}
+    reset(nextLabel, nextTotal, nextTask) {
+      currentValue = 0;
+      currentTotal = Math.max(1, nextTotal);
+      currentLabel = nextLabel;
+      bar.setTotal(currentTotal);
+      bar.update(0, {
+        label: currentLabel,
+        task: nextTask
+      });
+    },
+    increment(nextTask) {
+      currentValue += 1;
+      bar.update(currentValue, { task: nextTask });
+    },
+    update(nextValue, nextTask, nextLabel) {
+      currentValue = nextValue;
+      currentLabel = nextLabel || currentLabel;
+      bar.update(nextValue, {
+        label: currentLabel,
+        task: nextTask
+      });
+    },
+    setTask(nextTask) {
+      bar.update(currentValue, { task: nextTask });
+    },
+    setTotal(nextTotal) {
+      currentTotal = Math.max(1, nextTotal);
+      bar.setTotal(currentTotal);
+    },
+    complete(nextTask) {
+      currentValue = currentTotal;
+      bar.update(currentTotal, { task: nextTask });
+    }
   };
 }
