@@ -27,3 +27,7 @@ async function createOutputDirectories(outputRootDirectory, options = {}) {
     imagesDirectory: includeImages ? imagesDirectory : null
   };
 }
+
+async function clearGeneratedOutput(outputRootDirectory, imagesDirectory) {
+  return;
+}
