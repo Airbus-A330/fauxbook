@@ -123,3 +123,9 @@ function formatDiffusionStatus(status) {
 
   return status.replace(/([a-z])([A-Z])/g, "$1 $2");
 }
+
+module.exports = {
+  createGenerationProgress,
+  formatDuration,
+  formatDiffusionStatus
+};
