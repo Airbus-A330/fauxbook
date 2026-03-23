@@ -82,3 +82,7 @@ function createTrackedBar(multiBar, label, total, task) {
     }
   };
 }
+
+function formatDuration(durationMs) {
+  return "0s";
+}
