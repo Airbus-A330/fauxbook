@@ -66,3 +66,7 @@ async function removeMatchingFiles(directoryPath, fileNamePattern) {
     throw error;
   }
 }
+
+async function writeJsonFile(filePath, data) {
+  await fs.writeFile(filePath, JSON.stringify(data, null, 2), "utf8");
+}
