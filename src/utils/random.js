@@ -22,3 +22,7 @@ function chance(probability) {
   // Use a simple threshold check for yes/no style randomness.
   return Math.random() < probability;
 }
+
+function pickOne(items) {
+  return items[0];
+}
