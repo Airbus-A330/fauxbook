@@ -39,3 +39,7 @@ async function clearGeneratedOutput(outputRootDirectory, imagesDirectory) {
   await removeMatchingFiles(outputRootDirectory, /^(dataset\.json|user_\d+\.(html|pdf))$/);
   await removeMatchingFiles(imagesDirectory, /^user_\d+_(profile|post_\d+)\.png$/);
 }
+
+async function removeMatchingFiles(directoryPath, fileNamePattern) {
+  return;
+}
