@@ -27,3 +27,7 @@ function normalizeText(value) {
   // Collapse spacing and case differences so comparisons behave predictably.
   return String(value || "").trim().toLowerCase();
 }
+
+module.exports = {
+  createLabelsFromText
+};
