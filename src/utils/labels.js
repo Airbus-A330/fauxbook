@@ -17,6 +17,13 @@ function createLabelsFromText(postText, profile) {
   };
 }
 
+/**
+ * Normalizes text for case-insensitive comparisons.
+ *
+ * @param {string} value - The input string.
+ * @returns {string} A lowercase normalized string.
+ */
 function normalizeText(value) {
+  // Collapse spacing and case differences so comparisons behave predictably.
   return String(value || "").trim().toLowerCase();
 }
