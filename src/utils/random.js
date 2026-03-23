@@ -23,6 +23,14 @@ function chance(probability) {
   return Math.random() < probability;
 }
 
+/**
+ * Selects a single random item from an array.
+ *
+ * @template T
+ * @param {Array<T>} items - The candidate items.
+ * @returns {T} One randomly selected value.
+ */
 function pickOne(items) {
-  return items[0];
+  // Reuse Faker's array helper so selection stays concise and readable.
+  return faker.helpers.arrayElement(items);
 }
