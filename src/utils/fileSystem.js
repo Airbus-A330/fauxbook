@@ -67,6 +67,15 @@ async function removeMatchingFiles(directoryPath, fileNamePattern) {
   }
 }
 
+/**
+ * Writes a JavaScript object or array to disk as formatted JSON.
+ *
+ * @param {string} filePath - The absolute JSON file path.
+ * @param {unknown} data - The serializable data to write.
+ * @returns {Promise<void>} Resolves when the file is written.
+ */
 async function writeJsonFile(filePath, data) {
-  await fs.writeFile(filePath, JSON.stringify(data, null, 2), "utf8");
+  // Format the JSON so the dataset output is easy to inspect and diff.
+  const formattedJson = JSON.stringify(data, null, 2);
+  await fs.writeFile(filePath, formattedJson, "utf8");
 }
