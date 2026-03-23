@@ -40,6 +40,29 @@ async function clearGeneratedOutput(outputRootDirectory, imagesDirectory) {
   await removeMatchingFiles(imagesDirectory, /^user_\d+_(profile|post_\d+)\.png$/);
 }
 
+/**
+ * Removes files in one directory when they match a filename pattern.
+ *
+ * @param {string} directoryPath - The directory to inspect.
+ * @param {RegExp} fileNamePattern - The filename pattern to remove.
+ * @returns {Promise<void>} Resolves when matching files are removed.
+ */
 async function removeMatchingFiles(directoryPath, fileNamePattern) {
-  return;
+  try {
+    const directoryEntries = await fs.readdir(directoryPath, { withFileTypes: true });
+
+    await Promise.all(directoryEntries.map(async (entry) => {
+      if (!entry.isFile() || !fileNamePattern.test(entry.name)) {
+        return;
+      }
+
+      await fs.unlink(path.join(directoryPath, entry.name));
+    }));
+  } catch (error) {
+    if (error && error.code === "ENOENT") {
+      return;
+    }
+
+    throw error;
+  }
 }
