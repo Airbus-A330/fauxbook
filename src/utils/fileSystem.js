@@ -79,3 +79,8 @@ async function writeJsonFile(filePath, data) {
   const formattedJson = JSON.stringify(data, null, 2);
   await fs.writeFile(filePath, formattedJson, "utf8");
 }
+
+module.exports = {
+  createOutputDirectories,
+  writeJsonFile
+};
