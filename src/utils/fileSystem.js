@@ -28,6 +28,14 @@ async function createOutputDirectories(outputRootDirectory, options = {}) {
   };
 }
 
+/**
+ * Removes generated artifacts from previous runs so stale files do not leak into the next dataset.
+ *
+ * @param {string} outputRootDirectory - The absolute dataset output directory.
+ * @param {string} imagesDirectory - The absolute generated image directory.
+ * @returns {Promise<void>} Resolves when known generated files are removed.
+ */
 async function clearGeneratedOutput(outputRootDirectory, imagesDirectory) {
-  return;
+  await removeMatchingFiles(outputRootDirectory, /^(dataset\.json|user_\d+\.(html|pdf))$/);
+  await removeMatchingFiles(imagesDirectory, /^user_\d+_(profile|post_\d+)\.png$/);
 }
