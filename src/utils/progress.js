@@ -100,3 +100,7 @@ function formatDuration(durationMs) {
 
   return `${minutes}m ${seconds}s`;
 }
+
+function formatDiffusionStatus(status) {
+  return status;
+}
