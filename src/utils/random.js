@@ -34,3 +34,9 @@ function pickOne(items) {
   // Reuse Faker's array helper so selection stays concise and readable.
   return faker.helpers.arrayElement(items);
 }
+
+module.exports = {
+  randomInteger,
+  chance,
+  pickOne
+};
