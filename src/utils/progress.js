@@ -101,6 +101,25 @@ function formatDuration(durationMs) {
   return `${minutes}m ${seconds}s`;
 }
 
+/**
+ * Turns a diffusion status identifier into friendlier display text.
+ *
+ * @param {string} status - The raw diffusion status value.
+ * @returns {string} A human-readable status label.
+ */
 function formatDiffusionStatus(status) {
-  return status;
+  const explicitLabels = {
+    EncodingPrompt: "Encoding prompt",
+    EncodingImg2Img: "Encoding source image",
+    RunningUnet: "Denoising",
+    RunningVae: "Decoding image",
+    Ready: "Ready",
+    Done: "Done"
+  };
+
+  if (explicitLabels[status]) {
+    return explicitLabels[status];
+  }
+
+  return status.replace(/([a-z])([A-Z])/g, "$1 $2");
 }
