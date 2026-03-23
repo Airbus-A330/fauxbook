@@ -30,3 +30,14 @@ function createGenerationProgress(totalUsers) {
     }
   };
 }
+
+function createTrackedBar(multiBar, label, total, task) {
+  return {
+    reset() {},
+    increment() {},
+    update() {},
+    setTask() {},
+    setTotal() {},
+    complete() {}
+  };
+}
