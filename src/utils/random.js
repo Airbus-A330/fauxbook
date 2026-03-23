@@ -12,6 +12,13 @@ function randomInteger(minimumValue, maximumValue) {
   return faker.number.int({ min: minimumValue, max: maximumValue });
 }
 
+/**
+ * Returns true based on the provided probability.
+ *
+ * @param {number} probability - A decimal probability between 0 and 1.
+ * @returns {boolean} Whether the random check succeeded.
+ */
 function chance(probability) {
-  return false;
+  // Use a simple threshold check for yes/no style randomness.
+  return Math.random() < probability;
 }
