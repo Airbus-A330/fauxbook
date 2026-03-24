@@ -121,3 +121,7 @@ async function promptForInteger(commandLineInterface, options) {
     return parsedValue;
   }
 }
+
+async function promptForYesNo(commandLineInterface, options) {
+  return options.defaultValue;
+}
