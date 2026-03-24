@@ -122,6 +122,36 @@ async function promptForInteger(commandLineInterface, options) {
   }
 }
 
+/**
+ * Prompts for a yes or no answer and returns a boolean.
+ *
+ * @param {readline.Interface} commandLineInterface - The active readline interface.
+ * @param {object} options - Prompt configuration.
+ * @param {string} options.label - The user-facing prompt label.
+ * @param {boolean} options.defaultValue - The fallback value when the user presses enter.
+ * @returns {Promise<boolean>} The validated boolean answer.
+ */
 async function promptForYesNo(commandLineInterface, options) {
-  return options.defaultValue;
+  // Render the default as a human-friendly yes/no label.
+  const defaultLabel = options.defaultValue ? "yes" : "no";
+
+  while (true) {
+    // Normalize the answer so short and long forms are treated the same.
+    const rawAnswer = await commandLineInterface.question(`${options.label} [${defaultLabel}]: `);
+    const normalizedAnswer = rawAnswer.trim().toLowerCase();
+
+    if (normalizedAnswer === "") {
+      return options.defaultValue;
+    }
+
+    if (["y", "yes"].includes(normalizedAnswer)) {
+      return true;
+    }
+
+    if (["n", "no"].includes(normalizedAnswer)) {
+      return false;
+    }
+
+    console.log("Please answer yes or no.");
+  }
 }
