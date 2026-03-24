@@ -17,3 +17,7 @@ async function listModels() {
 
   return models.map((model) => model.name).filter(Boolean);
 }
+
+async function ensureModelAvailable(modelName) {
+  return;
+}
