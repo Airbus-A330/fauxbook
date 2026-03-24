@@ -184,3 +184,7 @@ async function promptForText(commandLineInterface, options) {
     return trimmedAnswer;
   }
 }
+
+module.exports = {
+  promptForGenerationOptions
+};
