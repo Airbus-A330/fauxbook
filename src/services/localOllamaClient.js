@@ -18,6 +18,18 @@ async function listModels() {
   return models.map((model) => model.name).filter(Boolean);
 }
 
+/**
+ * Verifies whether the named Ollama model is available locally.
+ *
+ * @param {string} modelName - The model name to check.
+ * @returns {Promise<void>} Resolves when the model is available.
+ */
 async function ensureModelAvailable(modelName) {
-  return;
+  const modelNames = await listModels();
+
+  if (!modelNames.includes(modelName)) {
+    throw new Error(
+      `Ollama is reachable, but model '${modelName}' is not installed. Available models: ${modelNames.join(", ") || "none"}`
+    );
+  }
 }
