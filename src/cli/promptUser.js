@@ -156,6 +156,31 @@ async function promptForYesNo(commandLineInterface, options) {
   }
 }
 
+/**
+ * Prompts for free text while still supporting a default value.
+ *
+ * @param {readline.Interface} commandLineInterface - The active readline interface.
+ * @param {object} options - Prompt configuration.
+ * @param {string} options.label - The user-facing prompt label.
+ * @param {string} options.defaultValue - The fallback value when the user presses enter.
+ * @returns {Promise<string>} The resolved text input.
+ */
 async function promptForText(commandLineInterface, options) {
-  return options.defaultValue;
+  while (true) {
+    // Let the user keep the suggested directory name by pressing Enter.
+    const rawAnswer = await commandLineInterface.question(`${options.label} [${options.defaultValue}]: `);
+    const trimmedAnswer = rawAnswer.trim();
+
+    if (trimmedAnswer === "") {
+      return options.defaultValue;
+    }
+
+    // Restrict the folder name to characters that are safe and predictable on disk.
+    if (!/^[a-zA-Z0-9-_]+$/.test(trimmedAnswer)) {
+      console.log("Use only letters, numbers, hyphens, or underscores for the directory name.");
+      continue;
+    }
+
+    return trimmedAnswer;
+  }
 }
