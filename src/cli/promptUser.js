@@ -81,3 +81,7 @@ async function promptForGenerationOptions() {
     commandLineInterface.close();
   }
 }
+
+async function promptForInteger(commandLineInterface, options) {
+  return options.defaultValue;
+}
