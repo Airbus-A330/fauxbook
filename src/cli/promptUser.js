@@ -82,6 +82,42 @@ async function promptForGenerationOptions() {
   }
 }
 
+/**
+ * Prompts for a whole number within a specific range.
+ *
+ * @param {readline.Interface} commandLineInterface - The active readline interface.
+ * @param {object} options - Prompt configuration.
+ * @param {string} options.label - The user-facing prompt label.
+ * @param {number} options.defaultValue - The fallback value when the user presses enter.
+ * @param {number} options.minimumValue - The minimum accepted integer.
+ * @param {number} options.maximumValue - The maximum accepted integer.
+ * @returns {Promise<number>} The validated integer value.
+ */
 async function promptForInteger(commandLineInterface, options) {
-  return options.defaultValue;
+  while (true) {
+    // Present the default inline so pressing Enter preserves the existing value.
+    const rawAnswer = await commandLineInterface.question(
+      `${options.label} [${options.defaultValue}]: `
+    );
+
+    if (rawAnswer.trim() === "") {
+      return options.defaultValue;
+    }
+
+    const parsedValue = Number.parseInt(rawAnswer, 10);
+
+    if (Number.isNaN(parsedValue)) {
+      console.log("Please enter a valid whole number.");
+      continue;
+    }
+
+    if (parsedValue < options.minimumValue || parsedValue > options.maximumValue) {
+      console.log(
+        `Please enter a value between ${options.minimumValue} and ${options.maximumValue}.`
+      );
+      continue;
+    }
+
+    return parsedValue;
+  }
 }
