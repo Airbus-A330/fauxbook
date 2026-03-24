@@ -155,3 +155,7 @@ async function promptForYesNo(commandLineInterface, options) {
     console.log("Please answer yes or no.");
   }
 }
+
+async function promptForText(commandLineInterface, options) {
+  return options.defaultValue;
+}
