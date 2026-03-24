@@ -33,3 +33,7 @@ async function ensureModelAvailable(modelName) {
     );
   }
 }
+
+async function generateText(options) {
+  return "temporary response";
+}
