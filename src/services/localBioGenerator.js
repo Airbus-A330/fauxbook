@@ -110,3 +110,13 @@ function parseBooleanEnv(rawValue, fallbackValue) {
 
   return ["true", "1", "yes", "y", "on"].includes(rawValue.trim().toLowerCase());
 }
+
+module.exports = {
+  generateLocalBio,
+  canGenerateLocalBio,
+  localBioSettings: {
+    enabled: LOCAL_BIO_ENABLED,
+    model: LOCAL_BIO_MODEL,
+    ollamaUrl: ollamaSettings.url
+  }
+};
