@@ -123,3 +123,13 @@ function parseBooleanEnv(rawValue, fallbackValue) {
 
   return ["true", "1", "yes", "y", "on"].includes(rawValue.trim().toLowerCase());
 }
+
+module.exports = {
+  generateLocalPost,
+  canGenerateLocalPosts,
+  localPostSettings: {
+    enabled: LOCAL_POSTS_ENABLED,
+    model: LOCAL_POST_MODEL,
+    ollamaUrl: ollamaSettings.url
+  }
+};
