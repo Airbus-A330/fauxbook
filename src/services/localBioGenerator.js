@@ -53,3 +53,7 @@ async function canGenerateLocalBio() {
 
   await availabilityPromise;
 }
+
+function buildBioPrompt(profileSeed) {
+  return "Temporary bio prompt";
+}
