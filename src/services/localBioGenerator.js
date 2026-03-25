@@ -4,6 +4,32 @@ const LOCAL_BIO_ENABLED = parseBooleanEnv(process.env.LOCAL_BIO_ENABLED, true);
 const LOCAL_BIO_MODEL = process.env.LOCAL_BIO_MODEL || "llama3.2:3b";
 let availabilityPromise = null;
 
+/**
+ * Generates a short synthetic bio through a local Ollama model.
+ *
+ * @param {object} profileSeed - Synthetic attributes used to condition the bio.
+ * @param {string} profileSeed.fullName - Synthetic full name.
+ * @param {string} profileSeed.hometown - Synthetic hometown.
+ * @param {string|null} profileSeed.workplace - Synthetic workplace.
+ * @param {string} profileSeed.highSchool - Synthetic high school.
+ * @param {string} profileSeed.petName - Synthetic pet name.
+ * @returns {Promise<string|null>} Generated bio text, or null when disabled.
+ */
 async function generateLocalBio(profileSeed) {
-  return null;
+  if (!LOCAL_BIO_ENABLED) {
+    return null;
+  }
+
+  await canGenerateLocalBio();
+
+  const rawText = await generateText({
+    model: LOCAL_BIO_MODEL,
+    prompt: buildBioPrompt(profileSeed),
+    generationOptions: {
+      temperature: 0.9,
+      top_p: 0.95
+    }
+  });
+
+  return normalizeGeneratedText(rawText);
 }
