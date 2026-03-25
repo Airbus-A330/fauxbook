@@ -82,6 +82,16 @@ function buildBioPrompt(profileSeed) {
   ].join("\n");
 }
 
+/**
+ * Cleans a generated one-line bio.
+ *
+ * @param {string} rawText - Raw model output.
+ * @returns {string} Normalized bio text.
+ */
 function normalizeGeneratedText(rawText) {
-  return String(rawText || "").trim();
+  return rawText
+    .replace(/\r?\n+/g, " ")
+    .replace(/^["'\-\s]+|["'\s]+$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
