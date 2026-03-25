@@ -96,6 +96,17 @@ function normalizeGeneratedText(rawText) {
     .trim();
 }
 
+/**
+ * Parses a boolean-like environment variable with a default fallback.
+ *
+ * @param {string|undefined} rawValue - The raw environment variable value.
+ * @param {boolean} fallbackValue - The default when unset.
+ * @returns {boolean} Parsed boolean value.
+ */
 function parseBooleanEnv(rawValue, fallbackValue) {
-  return fallbackValue;
+  if (!rawValue) {
+    return fallbackValue;
+  }
+
+  return ["true", "1", "yes", "y", "on"].includes(rawValue.trim().toLowerCase());
 }
