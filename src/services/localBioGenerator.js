@@ -54,6 +54,30 @@ async function canGenerateLocalBio() {
   await availabilityPromise;
 }
 
+/**
+ * Builds the Ollama prompt for a short, leaky synthetic bio.
+ *
+ * @param {object} profileSeed - Synthetic profile attributes.
+ * @returns {string} The prompt text.
+ */
 function buildBioPrompt(profileSeed) {
-  return "Temporary bio prompt";
+  const workplaceLine = profileSeed.workplace
+    ? `- workplace: ${profileSeed.workplace}`
+    : "- workplace: none listed";
+
+  return [
+    "Write one short social media bio for a fully synthetic person.",
+    "The tone should feel casual and human, not robotic.",
+    "Subtly leak one or two personal clues, but do not list every fact directly.",
+    "Keep it to one sentence under 28 words.",
+    "Do not use labels, bullet points, or quotation marks.",
+    "Add emojis if it fits the style, but don't force them in.",
+    "",
+    "Synthetic profile facts:",
+    `- name: ${profileSeed.fullName}`,
+    `- hometown: ${profileSeed.hometown}`,
+    `- high school: ${profileSeed.highSchool}`,
+    workplaceLine,
+    `- pet name: ${profileSeed.petName}`
+  ].join("\n");
 }
