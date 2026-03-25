@@ -95,6 +95,16 @@ function buildPostPrompt(options) {
   ].join("\n");
 }
 
+/**
+ * Cleans a generated one-line or multi-line post.
+ *
+ * @param {string} rawText - Raw model output.
+ * @returns {string} Normalized post text.
+ */
 function normalizeGeneratedText(rawText) {
-  return String(rawText || "").trim();
+  return rawText
+    .replace(/\r?\n+/g, " ")
+    .replace(/^["'\-\s]+|["'\s]+$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
