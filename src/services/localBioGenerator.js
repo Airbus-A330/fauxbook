@@ -81,3 +81,7 @@ function buildBioPrompt(profileSeed) {
     `- pet name: ${profileSeed.petName}`
   ].join("\n");
 }
+
+function normalizeGeneratedText(rawText) {
+  return String(rawText || "").trim();
+}
