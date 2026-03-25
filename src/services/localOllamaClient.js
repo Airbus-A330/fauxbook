@@ -70,3 +70,12 @@ async function generateText(options) {
 
   return generatedText;
 }
+
+module.exports = {
+  listModels,
+  ensureModelAvailable,
+  generateText,
+  ollamaSettings: {
+    url: DEFAULT_OLLAMA_URL
+  }
+};
