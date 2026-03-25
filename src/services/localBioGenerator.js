@@ -34,6 +34,22 @@ async function generateLocalBio(profileSeed) {
   return normalizeGeneratedText(rawText);
 }
 
+/**
+ * Verifies whether the configured bio model is available.
+ *
+ * @returns {Promise<void>} Resolves when the local bio model is available.
+ */
 async function canGenerateLocalBio() {
-  return;
+  if (!LOCAL_BIO_ENABLED) {
+    return;
+  }
+
+  if (!availabilityPromise) {
+    availabilityPromise = ensureModelAvailable(LOCAL_BIO_MODEL).catch((error) => {
+      availabilityPromise = null;
+      throw error;
+    });
+  }
+
+  await availabilityPromise;
 }
