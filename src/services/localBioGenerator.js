@@ -33,3 +33,7 @@ async function generateLocalBio(profileSeed) {
 
   return normalizeGeneratedText(rawText);
 }
+
+async function canGenerateLocalBio() {
+  return;
+}
