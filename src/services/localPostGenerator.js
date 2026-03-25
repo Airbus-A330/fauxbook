@@ -30,3 +30,7 @@ async function generateLocalPost(options) {
 
   return normalizeGeneratedText(rawText);
 }
+
+async function canGenerateLocalPosts() {
+  return;
+}
