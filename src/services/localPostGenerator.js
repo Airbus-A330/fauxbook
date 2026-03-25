@@ -108,3 +108,7 @@ function normalizeGeneratedText(rawText) {
     .replace(/\s+/g, " ")
     .trim();
 }
+
+function parseBooleanEnv(rawValue, fallbackValue) {
+  return fallbackValue;
+}
