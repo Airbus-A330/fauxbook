@@ -34,6 +34,39 @@ async function ensureModelAvailable(modelName) {
   }
 }
 
+/**
+ * Generates a response from a local Ollama model using the HTTP API directly.
+ *
+ * @param {object} options - The generation request.
+ * @param {string} options.model - The Ollama model name.
+ * @param {string} options.prompt - The generation prompt.
+ * @param {object} [options.generationOptions] - Optional Ollama generation parameters.
+ * @returns {Promise<string>} The generated text response.
+ */
 async function generateText(options) {
-  return "temporary response";
+  const response = await fetch(`${DEFAULT_OLLAMA_URL}/api/generate`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      model: options.model,
+      prompt: options.prompt,
+      stream: false,
+      options: options.generationOptions || {}
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error(`Ollama generate request failed with ${response.status} ${response.statusText}`);
+  }
+
+  const payload = await response.json();
+  const generatedText = typeof payload.response === "string" ? payload.response.trim() : "";
+
+  if (!generatedText) {
+    throw new Error("Ollama returned an empty response.");
+  }
+
+  return generatedText;
 }
