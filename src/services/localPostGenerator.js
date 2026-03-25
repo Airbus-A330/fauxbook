@@ -94,3 +94,7 @@ function buildPostPrompt(options) {
     `- pet name: ${options.profile.petName}`
   ].join("\n");
 }
+
+function normalizeGeneratedText(rawText) {
+  return String(rawText || "").trim();
+}
