@@ -50,3 +50,7 @@ async function canGenerateLocalPosts() {
 
   await availabilityPromise;
 }
+
+function buildPostPrompt(options) {
+  return "Temporary post prompt";
+}
