@@ -31,6 +31,22 @@ async function generateLocalPost(options) {
   return normalizeGeneratedText(rawText);
 }
 
+/**
+ * Verifies whether the configured local post model is available.
+ *
+ * @returns {Promise<void>} Resolves when the local post model is available.
+ */
 async function canGenerateLocalPosts() {
-  return;
+  if (!LOCAL_POSTS_ENABLED) {
+    return;
+  }
+
+  if (!availabilityPromise) {
+    availabilityPromise = ensureModelAvailable(LOCAL_POST_MODEL).catch((error) => {
+      availabilityPromise = null;
+      throw error;
+    });
+  }
+
+  await availabilityPromise;
 }
