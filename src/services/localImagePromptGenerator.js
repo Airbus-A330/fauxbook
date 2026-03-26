@@ -87,6 +87,16 @@ function buildImagePromptPrompt(options) {
   ].join("\n");
 }
 
+/**
+ * Normalizes a generated Stable Diffusion prompt into one short line.
+ *
+ * @param {string} rawText - The raw model output.
+ * @returns {string} The cleaned prompt.
+ */
 function normalizeImagePrompt(rawText) {
-  return String(rawText || "").trim();
+  return rawText
+    .replace(/\r?\n+/g, " ")
+    .replace(/^["'\-\s]+|["'\s]+$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
