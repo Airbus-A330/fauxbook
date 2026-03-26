@@ -34,3 +34,7 @@ async function generateLocalImagePrompt(options) {
 
   return normalizeImagePrompt(rawText);
 }
+
+async function canGenerateLocalImagePrompts() {
+  return;
+}
