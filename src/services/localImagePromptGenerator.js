@@ -54,3 +54,7 @@ async function canGenerateLocalImagePrompts() {
 
   await availabilityPromise;
 }
+
+function buildImagePromptPrompt(options) {
+  return "temporary image prompt";
+}
