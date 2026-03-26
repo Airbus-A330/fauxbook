@@ -35,6 +35,22 @@ async function generateLocalImagePrompt(options) {
   return normalizeImagePrompt(rawText);
 }
 
+/**
+ * Verifies whether the configured local image-prompt model is available.
+ *
+ * @returns {Promise<void>} Resolves when the model is available.
+ */
 async function canGenerateLocalImagePrompts() {
-  return;
+  if (!LOCAL_IMAGE_PROMPTS_ENABLED) {
+    return;
+  }
+
+  if (!availabilityPromise) {
+    availabilityPromise = ensureModelAvailable(LOCAL_IMAGE_PROMPT_MODEL).catch((error) => {
+      availabilityPromise = null;
+      throw error;
+    });
+  }
+
+  await availabilityPromise;
 }
