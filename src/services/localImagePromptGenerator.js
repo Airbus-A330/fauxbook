@@ -86,3 +86,7 @@ function buildImagePromptPrompt(options) {
     topicHint
   ].join("\n");
 }
+
+function normalizeImagePrompt(rawText) {
+  return String(rawText || "").trim();
+}
