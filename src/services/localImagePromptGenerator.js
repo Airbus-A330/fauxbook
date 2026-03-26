@@ -55,6 +55,34 @@ async function canGenerateLocalImagePrompts() {
   await availabilityPromise;
 }
 
+/**
+ * Builds the Ollama prompt for a concise Stable Diffusion image prompt.
+ *
+ * @param {object} options - Image prompt generation context.
+ * @returns {string} Prompt for the local Ollama model.
+ */
 function buildImagePromptPrompt(options) {
-  return "temporary image prompt";
+  const topicHint = options.labels.pet
+    ? `The image must show: ${options.profile.visualAnchor?.petAppearance || "a household pet"}, relaxed and natural.`
+    : options.labels.location
+      ? `The image must show: a real-looking outdoor scene that matches the post ? street, pier, park, cafe, or neighborhood near ${options.profile.hometown}.`
+      : options.labels.school
+        ? `The image must show: an outdoor scene near a school or campus, nostalgic and candid.`
+        : "The image must show: the specific everyday scene described in the post ? match it closely.";
+
+  return [
+    "Write a photorealistic image prompt that directly matches what is described in the post below.",
+    "The prompt is for FLUX, a high-quality photorealistic image model.",
+    "Rules:",
+    "- 15 to 25 words maximum",
+    "- Comma-separated visual phrases only",
+    "- Describe the exact location, subject, and lighting visible in the scene",
+    "- Be specific: 'wooden pier at sunset, fishing nets, saltwater mist' not 'outdoor scene'",
+    "- Do not add quality words, camera names, or any explanation",
+    "- Return the prompt only, nothing else",
+    "",
+    `Post: "${options.text}"`,
+    "",
+    topicHint
+  ].join("\n");
 }
