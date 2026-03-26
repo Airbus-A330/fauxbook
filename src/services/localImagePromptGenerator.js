@@ -115,3 +115,13 @@ function parseBooleanEnv(rawValue, fallbackValue) {
 
   return ["true", "1", "yes", "y", "on"].includes(rawValue.trim().toLowerCase());
 }
+
+module.exports = {
+  generateLocalImagePrompt,
+  canGenerateLocalImagePrompts,
+  localImagePromptSettings: {
+    enabled: LOCAL_IMAGE_PROMPTS_ENABLED,
+    model: LOCAL_IMAGE_PROMPT_MODEL,
+    ollamaUrl: ollamaSettings.url
+  }
+};
