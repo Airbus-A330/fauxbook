@@ -7,6 +7,30 @@ const LOCAL_IMAGE_PROMPTS_ENABLED = parseBooleanEnv(
 const LOCAL_IMAGE_PROMPT_MODEL = process.env.LOCAL_IMAGE_PROMPT_MODEL || "llama3.2:3b";
 let availabilityPromise = null;
 
+/**
+ * Generates a concise Stable Diffusion prompt for a synthetic post image.
+ *
+ * @param {object} options - Image prompt generation context.
+ * @param {string} options.text - The generated post text.
+ * @param {object} options.labels - The detected label flags.
+ * @param {object} options.profile - The synthetic profile.
+ * @returns {Promise<string|null>} The generated prompt or null when disabled.
+ */
 async function generateLocalImagePrompt(options) {
-  return null;
+  if (!LOCAL_IMAGE_PROMPTS_ENABLED) {
+    return null;
+  }
+
+  await canGenerateLocalImagePrompts();
+
+  const rawText = await generateText({
+    model: LOCAL_IMAGE_PROMPT_MODEL,
+    prompt: buildImagePromptPrompt(options),
+    generationOptions: {
+      temperature: 0.55,
+      top_p: 0.9
+    }
+  });
+
+  return normalizeImagePrompt(rawText);
 }
