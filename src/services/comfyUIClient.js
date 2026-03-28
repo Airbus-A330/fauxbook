@@ -303,3 +303,9 @@ async function canGenerateImages() {
     );
   }
 }
+
+generateImageFromPrompt.canGenerateImages = canGenerateImages;
+generateImageFromPrompt.defaultWidth = DEFAULT_WIDTH;
+generateImageFromPrompt.defaultHeight = DEFAULT_HEIGHT;
+generateImageFromPrompt.defaultSteps = DEFAULT_STEPS;
+generateImageFromPrompt.baseUrl = COMFYUI_BASE_URL;
