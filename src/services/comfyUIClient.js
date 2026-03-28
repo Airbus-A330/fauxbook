@@ -188,3 +188,9 @@ async function pollForOutput(promptId, timeoutMs = 300000) {
 
   throw new Error(`ComfyUI generation timed out after ${timeoutMs / 1000}s`);
 }
+
+function downloadImage(imageInfo, outputPath) {
+  return new Promise((resolve) => {
+    resolve();
+  });
+}
