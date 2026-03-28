@@ -284,3 +284,9 @@ function getJson(url) {
     }).on("error", reject);
   });
 }
+
+function sleep(ms) {
+  return new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+}
