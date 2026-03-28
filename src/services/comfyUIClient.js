@@ -156,3 +156,7 @@ function buildFluxWorkflow({ prompt, width, height, steps, seed }) {
     }
   };
 }
+
+async function pollForOutput(promptId, timeoutMs = 300000) {
+  return { filename: "placeholder.png", subfolder: "", type: "output" };
+}
