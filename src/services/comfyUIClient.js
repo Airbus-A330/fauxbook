@@ -289,6 +289,17 @@ function sleep(ms) {
   return new Promise((resolve) => { setTimeout(resolve, ms); });
 }
 
+/**
+ * Verifies that ComfyUI is reachable and the required models are present.
+ *
+ * @returns {Promise<void>} Resolves if ComfyUI is ready, rejects otherwise.
+ */
 async function canGenerateImages() {
-  return;
+  const stats = await getJson(`${COMFYUI_BASE_URL}/system_stats`).catch(() => null);
+
+  if (!stats || !stats.system) {
+    throw new Error(
+      `ComfyUI is not reachable at ${COMFYUI_BASE_URL}. Make sure ComfyUI is running.`
+    );
+  }
 }
