@@ -217,3 +217,9 @@ function downloadImage(imageInfo, outputPath) {
     }).on("error", reject);
   });
 }
+
+function postJson(url, data) {
+  return new Promise((resolve) => {
+    resolve({});
+  });
+}
