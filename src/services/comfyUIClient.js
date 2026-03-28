@@ -72,3 +72,7 @@ async function generateImageFromPrompt(prompt, outputImagePath, options = {}) {
     clearInterval(heartbeat);
   }
 }
+
+function buildFluxWorkflow({ prompt, width, height, steps, seed }) {
+  return {};
+}
