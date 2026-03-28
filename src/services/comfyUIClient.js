@@ -260,3 +260,9 @@ function postJson(url, data) {
     request.end();
   });
 }
+
+function getJson(url) {
+  return new Promise((resolve) => {
+    resolve({});
+  });
+}
