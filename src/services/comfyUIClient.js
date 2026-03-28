@@ -157,6 +157,34 @@ function buildFluxWorkflow({ prompt, width, height, steps, seed }) {
   };
 }
 
+/**
+ * Polls the ComfyUI history endpoint until the prompt finishes,
+ * then returns the first output image descriptor.
+ *
+ * @param {string} promptId - The prompt ID returned by /prompt.
+ * @param {number} [timeoutMs] - Maximum wait time in milliseconds (default 5 min).
+ * @returns {Promise<object>} The image descriptor { filename, subfolder, type }.
+ */
 async function pollForOutput(promptId, timeoutMs = 300000) {
-  return { filename: "placeholder.png", subfolder: "", type: "output" };
+  const startedAt = Date.now();
+
+  while (Date.now() - startedAt < timeoutMs) {
+    await sleep(1000);
+
+    const history = await getJson(`${COMFYUI_BASE_URL}/history/${promptId}`);
+
+    if (history[promptId]) {
+      const { outputs } = history[promptId];
+
+      for (const nodeId of Object.keys(outputs)) {
+        const images = outputs[nodeId].images;
+
+        if (images && images.length > 0) {
+          return images[0];
+        }
+      }
+    }
+  }
+
+  throw new Error(`ComfyUI generation timed out after ${timeoutMs / 1000}s`);
 }
