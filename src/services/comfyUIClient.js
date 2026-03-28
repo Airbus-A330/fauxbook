@@ -73,6 +73,86 @@ async function generateImageFromPrompt(prompt, outputImagePath, options = {}) {
   }
 }
 
+/**
+ * Builds the ComfyUI API workflow for FLUX.1-schnell using separate UNET,
+ * DualCLIP, and VAE loaders.
+ *
+ * @param {object} params - Generation parameters.
+ * @returns {object} The ComfyUI prompt workflow object.
+ */
 function buildFluxWorkflow({ prompt, width, height, steps, seed }) {
-  return {};
+  return {
+    unet: {
+      class_type: "UNETLoader",
+      inputs: {
+        unet_name: UNET_NAME,
+        weight_dtype: "fp8_e4m3fn"
+      }
+    },
+    clip: {
+      class_type: "DualCLIPLoader",
+      inputs: {
+        clip_name1: CLIP1_NAME,
+        clip_name2: CLIP2_NAME,
+        type: "flux"
+      }
+    },
+    vae: {
+      class_type: "VAELoader",
+      inputs: {
+        vae_name: VAE_NAME
+      }
+    },
+    positive: {
+      class_type: "CLIPTextEncode",
+      inputs: {
+        clip: ["clip", 0],
+        text: prompt
+      }
+    },
+    negative: {
+      class_type: "CLIPTextEncode",
+      inputs: {
+        clip: ["clip", 0],
+        text: ""
+      }
+    },
+    latent: {
+      class_type: "EmptySD3LatentImage",
+      inputs: {
+        width,
+        height,
+        batch_size: 1
+      }
+    },
+    sampler: {
+      class_type: "KSampler",
+      inputs: {
+        model: ["unet", 0],
+        positive: ["positive", 0],
+        negative: ["negative", 0],
+        latent_image: ["latent", 0],
+        seed,
+        steps,
+        cfg: 1,
+        sampler_name: "euler",
+        scheduler: "simple",
+        denoise: 1.0
+      }
+    },
+    decode: {
+      class_type: "VAEDecode",
+      inputs: {
+        samples: ["sampler", 0],
+        vae: ["vae", 0]
+      }
+    },
+    save: {
+      class_type: "SaveImage",
+      inputs: {
+        filename_prefix: "playground",
+        images: ["decode", 0]
+      }
+    }
+  };
 }
