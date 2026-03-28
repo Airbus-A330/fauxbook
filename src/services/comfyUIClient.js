@@ -189,8 +189,31 @@ async function pollForOutput(promptId, timeoutMs = 300000) {
   throw new Error(`ComfyUI generation timed out after ${timeoutMs / 1000}s`);
 }
 
+/**
+ * Downloads a generated image from ComfyUI's /view endpoint and saves it to disk.
+ *
+ * @param {object} imageInfo - The image descriptor from ComfyUI history.
+ * @param {string} outputPath - The destination file path.
+ * @returns {Promise<void>}
+ */
 function downloadImage(imageInfo, outputPath) {
-  return new Promise((resolve) => {
-    resolve();
+  const url = `${COMFYUI_BASE_URL}/view?filename=${encodeURIComponent(imageInfo.filename)}&subfolder=${encodeURIComponent(imageInfo.subfolder || "")}&type=${imageInfo.type || "output"}`;
+
+  return new Promise((resolve, reject) => {
+    const protocol = url.startsWith("https") ? https : http;
+
+    protocol.get(url, (response) => {
+      if (response.statusCode !== 200) {
+        response.resume();
+        reject(new Error(`Failed to download ComfyUI output: HTTP ${response.statusCode}`));
+        return;
+      }
+
+      const fileStream = fs.createWriteStream(outputPath);
+      response.pipe(fileStream);
+      fileStream.on("finish", resolve);
+      fileStream.on("error", reject);
+      response.on("error", reject);
+    }).on("error", reject);
   });
 }
