@@ -218,8 +218,45 @@ function downloadImage(imageInfo, outputPath) {
   });
 }
 
+/**
+ * Posts a JSON body to a URL and returns the parsed response.
+ *
+ * @param {string} url - The target URL.
+ * @param {object} data - The request body.
+ * @returns {Promise<object>} The parsed JSON response.
+ */
 function postJson(url, data) {
-  return new Promise((resolve) => {
-    resolve({});
+  return new Promise((resolve, reject) => {
+    const body = JSON.stringify(data);
+    const urlObj = new URL(url);
+    const protocol = url.startsWith("https") ? https : http;
+
+    const request = protocol.request(
+      {
+        hostname: urlObj.hostname,
+        port: urlObj.port,
+        path: urlObj.pathname + urlObj.search,
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Content-Length": Buffer.byteLength(body)
+        }
+      },
+      (response) => {
+        let responseBody = "";
+        response.on("data", (chunk) => { responseBody += chunk; });
+        response.on("end", () => {
+          try {
+            resolve(JSON.parse(responseBody));
+          } catch {
+            reject(new Error(`Could not parse ComfyUI response: ${responseBody}`));
+          }
+        });
+      }
+    );
+
+    request.on("error", reject);
+    request.write(body);
+    request.end();
   });
 }
