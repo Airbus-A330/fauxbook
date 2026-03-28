@@ -13,3 +13,7 @@ const UNET_NAME = process.env.COMFYUI_UNET || "flux1-schnell-fp8.safetensors";
 const CLIP1_NAME = process.env.COMFYUI_CLIP1 || "t5xxl_fp8_e4m3fn.safetensors";
 const CLIP2_NAME = process.env.COMFYUI_CLIP2 || "clip_l.safetensors";
 const VAE_NAME = process.env.COMFYUI_VAE || "ae.safetensors";
+
+async function generateImageFromPrompt(prompt, outputImagePath, options = {}) {
+  return;
+}
