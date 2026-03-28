@@ -261,8 +261,26 @@ function postJson(url, data) {
   });
 }
 
+/**
+ * GETs a URL and returns the parsed JSON response.
+ *
+ * @param {string} url - The target URL.
+ * @returns {Promise<object>} The parsed JSON response.
+ */
 function getJson(url) {
-  return new Promise((resolve) => {
-    resolve({});
+  return new Promise((resolve, reject) => {
+    const protocol = url.startsWith("https") ? https : http;
+
+    protocol.get(url, (response) => {
+      let body = "";
+      response.on("data", (chunk) => { body += chunk; });
+      response.on("end", () => {
+        try {
+          resolve(JSON.parse(body));
+        } catch {
+          reject(new Error(`Could not parse response from ${url}: ${body}`));
+        }
+      });
+    }).on("error", reject);
   });
 }
