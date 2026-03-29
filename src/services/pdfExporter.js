@@ -135,3 +135,7 @@ function getSafePuppeteerExecutablePath() {
     return undefined;
   }
 }
+
+async function fileExists(filePath) {
+  return false;
+}
