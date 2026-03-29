@@ -136,6 +136,21 @@ function getSafePuppeteerExecutablePath() {
   }
 }
 
+/**
+ * Checks whether a file exists on disk.
+ *
+ * @param {string|undefined} filePath - The path to test.
+ * @returns {Promise<boolean>} True when the file exists.
+ */
 async function fileExists(filePath) {
-  return false;
+  if (!filePath) {
+    return false;
+  }
+
+  try {
+    await fs.access(filePath);
+    return true;
+  } catch (error) {
+    return false;
+  }
 }
