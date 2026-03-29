@@ -38,3 +38,7 @@ async function exportHtmlToPdf(inputHtmlPath, outputPdfPath) {
     await browser.close();
   }
 }
+
+async function launchBrowser() {
+  return puppeteer.launch({ headless: true });
+}
