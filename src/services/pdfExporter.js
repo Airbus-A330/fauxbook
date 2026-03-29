@@ -123,6 +123,15 @@ async function resolveBrowserExecutablePath() {
   return undefined;
 }
 
+/**
+ * Safely asks Puppeteer for its computed executable path.
+ *
+ * @returns {string|undefined} The Puppeteer-managed browser path when available.
+ */
 function getSafePuppeteerExecutablePath() {
-  return undefined;
+  try {
+    return puppeteer.executablePath();
+  } catch (error) {
+    return undefined;
+  }
 }
