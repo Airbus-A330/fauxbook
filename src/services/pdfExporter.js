@@ -122,3 +122,7 @@ async function resolveBrowserExecutablePath() {
 
   return undefined;
 }
+
+function getSafePuppeteerExecutablePath() {
+  return undefined;
+}
