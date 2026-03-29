@@ -167,3 +167,7 @@ async function canLaunch() {
 }
 
 exportHtmlToPdf.canLaunch = canLaunch;
+
+module.exports = {
+  exportHtmlToPdf
+};
