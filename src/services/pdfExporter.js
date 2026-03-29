@@ -52,3 +52,7 @@ async function launchBrowser() {
     executablePath
   });
 }
+
+async function resolveBrowserExecutablePath() {
+  return undefined;
+}
