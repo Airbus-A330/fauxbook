@@ -31,3 +31,7 @@ async function renderProfileHtml(options) {
 
   await fs.writeFile(options.outputHtmlPath, html, "utf8");
 }
+
+function renderPostText(text) {
+  return new Handlebars.SafeString(Handlebars.escapeExpression(text || ""));
+}
