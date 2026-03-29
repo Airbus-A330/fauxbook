@@ -154,3 +154,7 @@ async function fileExists(filePath) {
     return false;
   }
 }
+
+async function canLaunch() {
+  return;
+}
