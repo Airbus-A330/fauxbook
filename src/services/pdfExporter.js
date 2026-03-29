@@ -53,6 +53,72 @@ async function launchBrowser() {
   });
 }
 
+/**
+ * Resolves a working Chromium-compatible browser path for Puppeteer.
+ *
+ * @returns {Promise<string|undefined>} The browser executable path, if one is found.
+ */
 async function resolveBrowserExecutablePath() {
+  const envConfiguredPath = process.env.PUPPETEER_EXECUTABLE_PATH;
+
+  if (await fileExists(envConfiguredPath)) {
+    return envConfiguredPath;
+  }
+
+  const puppeteerPath = getSafePuppeteerExecutablePath();
+
+  if (await fileExists(puppeteerPath)) {
+    return puppeteerPath;
+  }
+
+  const cachedChromePaths = [
+    path.join(
+      process.env.USERPROFILE || "",
+      ".cache",
+      "puppeteer",
+      "chrome",
+      "win64-146.0.7680.153",
+      "chrome-win64",
+      "chrome.exe"
+    ),
+    path.join(
+      process.env.USERPROFILE || "",
+      ".cache",
+      "puppeteer",
+      "chrome",
+      "win64-130.0.6723.58",
+      "chrome-win64",
+      "chrome.exe"
+    ),
+    path.join(
+      process.env.USERPROFILE || "",
+      ".cache",
+      "puppeteer",
+      "chrome",
+      "win64-126.0.6478.126",
+      "chrome-win64",
+      "chrome.exe"
+    ),
+    path.join(
+      process.env.USERPROFILE || "",
+      ".cache",
+      "puppeteer",
+      "chrome",
+      "win64-1108766",
+      "chrome-win",
+      "chrome.exe"
+    ),
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+    "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe"
+  ];
+
+  for (const candidatePath of cachedChromePaths) {
+    if (await fileExists(candidatePath)) {
+      return candidatePath;
+    }
+  }
+
   return undefined;
 }
