@@ -155,6 +155,13 @@ async function fileExists(filePath) {
   }
 }
 
+/**
+ * Verifies whether Puppeteer can launch successfully in the current environment.
+ *
+ * @returns {Promise<void>} Resolves when launch succeeds.
+ */
 async function canLaunch() {
-  return;
+  const browser = await launchBrowser();
+
+  await browser.close();
 }
