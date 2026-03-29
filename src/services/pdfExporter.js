@@ -39,6 +39,16 @@ async function exportHtmlToPdf(inputHtmlPath, outputPdfPath) {
   }
 }
 
+/**
+ * Launches the browser used for PDF export.
+ *
+ * @returns {Promise<import('puppeteer').Browser>} The active browser instance.
+ */
 async function launchBrowser() {
-  return puppeteer.launch({ headless: true });
+  const executablePath = await resolveBrowserExecutablePath();
+
+  return puppeteer.launch({
+    headless: true,
+    executablePath
+  });
 }
