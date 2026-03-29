@@ -48,3 +48,7 @@ function renderPostText(text) {
 
   return new Handlebars.SafeString(withLinkedHashtags.replace(/\r?\n/g, "<br />"));
 }
+
+module.exports = {
+  renderProfileHtml
+};
