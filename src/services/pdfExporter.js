@@ -165,3 +165,5 @@ async function canLaunch() {
 
   await browser.close();
 }
+
+exportHtmlToPdf.canLaunch = canLaunch;
