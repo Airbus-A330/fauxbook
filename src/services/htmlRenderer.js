@@ -32,6 +32,19 @@ async function renderProfileHtml(options) {
   await fs.writeFile(options.outputHtmlPath, html, "utf8");
 }
 
+/**
+ * Renders post text while hyperlinking hashtags safely.
+ *
+ * @param {string} text - The raw post text.
+ * @returns {Handlebars.SafeString} The rendered HTML-safe post text.
+ */
 function renderPostText(text) {
-  return new Handlebars.SafeString(Handlebars.escapeExpression(text || ""));
+  const escapedText = Handlebars.escapeExpression(text || "");
+  const withLinkedHashtags = escapedText.replace(
+    /(^|[\s(>])#([A-Za-z][A-Za-z0-9_]+)/g,
+    (match, prefix, hashtag) =>
+      `${prefix}<a class="post-card__hashtag" href="">#${hashtag}</a>`
+  );
+
+  return new Handlebars.SafeString(withLinkedHashtags.replace(/\r?\n/g, "<br />"));
 }
