@@ -112,3 +112,7 @@ function downloadToFile(url, outputPath, redirectCount) {
     });
   });
 }
+
+async function canGenerateImages() {
+  return;
+}
