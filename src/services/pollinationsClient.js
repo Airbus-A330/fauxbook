@@ -57,6 +57,58 @@ async function generateImageFromPrompt(prompt, outputImagePath, options = {}) {
   }
 }
 
+/**
+ * Downloads a URL to a file path, following up to 5 redirects.
+ *
+ * @param {string} url - The URL to download.
+ * @param {string} outputPath - The destination file path.
+ * @param {number} redirectCount - The number of redirects followed so far.
+ * @returns {Promise<void>} Resolves when the file is fully written.
+ */
 function downloadToFile(url, outputPath, redirectCount) {
-  return;
+  return new Promise((resolve, reject) => {
+    if (redirectCount > 5) {
+      reject(new Error("Too many redirects from Pollinations API"));
+      return;
+    }
+
+    const protocol = url.startsWith("https") ? https : http;
+
+    const request = protocol.get(url, (response) => {
+      if (
+        response.statusCode >= 300 &&
+        response.statusCode < 400 &&
+        response.headers.location
+      ) {
+        response.resume();
+        downloadToFile(response.headers.location, outputPath, redirectCount + 1)
+          .then(resolve)
+          .catch(reject);
+        return;
+      }
+
+      if (response.statusCode !== 200) {
+        response.resume();
+        reject(
+          new Error(
+            `Pollinations API returned HTTP ${response.statusCode} for prompt request`
+          )
+        );
+        return;
+      }
+
+      const fileStream = fs.createWriteStream(outputPath);
+
+      response.pipe(fileStream);
+      fileStream.on("finish", resolve);
+      fileStream.on("error", reject);
+      response.on("error", reject);
+    });
+
+    request.on("error", reject);
+    request.setTimeout(120000, () => {
+      request.destroy();
+      reject(new Error("Pollinations API request timed out after 120s"));
+    });
+  });
 }
