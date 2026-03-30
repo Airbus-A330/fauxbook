@@ -9,3 +9,7 @@ const POLLINATIONS_BASE_URL =
 const DEFAULT_WIDTH = Number.parseInt(process.env.POLLINATIONS_WIDTH || "1024", 10);
 const DEFAULT_HEIGHT = Number.parseInt(process.env.POLLINATIONS_HEIGHT || "1024", 10);
 const DEFAULT_MODEL = process.env.POLLINATIONS_MODEL || "flux";
+
+async function generateImageFromPrompt(prompt, outputImagePath, options = {}) {
+  return;
+}
