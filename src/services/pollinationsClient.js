@@ -113,6 +113,12 @@ function downloadToFile(url, outputPath, redirectCount) {
   });
 }
 
+/**
+ * Verifies that the Pollinations API is reachable.
+ * This is a no-op since Pollinations requires no local setup.
+ *
+ * @returns {Promise<void>} Always resolves.
+ */
 async function canGenerateImages() {
-  return;
+  // Pollinations is a free hosted API ? no local model or setup required.
 }
