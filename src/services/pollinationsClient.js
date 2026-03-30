@@ -127,3 +127,7 @@ generateImageFromPrompt.canGenerateImages = canGenerateImages;
 generateImageFromPrompt.defaultWidth = DEFAULT_WIDTH;
 generateImageFromPrompt.defaultHeight = DEFAULT_HEIGHT;
 generateImageFromPrompt.defaultModel = DEFAULT_MODEL;
+
+module.exports = {
+  generateImageFromPrompt
+};
