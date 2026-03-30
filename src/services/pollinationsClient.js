@@ -56,3 +56,7 @@ async function generateImageFromPrompt(prompt, outputImagePath, options = {}) {
     clearInterval(heartbeat);
   }
 }
+
+function downloadToFile(url, outputPath, redirectCount) {
+  return;
+}
