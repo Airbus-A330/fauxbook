@@ -122,3 +122,8 @@ function downloadToFile(url, outputPath, redirectCount) {
 async function canGenerateImages() {
   // Pollinations is a free hosted API ? no local model or setup required.
 }
+
+generateImageFromPrompt.canGenerateImages = canGenerateImages;
+generateImageFromPrompt.defaultWidth = DEFAULT_WIDTH;
+generateImageFromPrompt.defaultHeight = DEFAULT_HEIGHT;
+generateImageFromPrompt.defaultModel = DEFAULT_MODEL;
