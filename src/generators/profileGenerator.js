@@ -124,6 +124,32 @@ async function createProfileBio(profileSeed) {
   return createShortBio(profileSeed.firstName);
 }
 
+/**
+ * Creates a short, casual profile bio.
+ *
+ * @param {string} firstName - The user's first name.
+ * @returns {string} A short social media bio.
+ */
 function createShortBio(firstName) {
-  return `${firstName} temporary bio.`;
+  // Keep bios short and casual so they read like ordinary social media profiles.
+  const bioTemplates = [
+    `${firstName} sharing little moments, local favorites, and weekend snapshots.`,
+    "Trying to enjoy the everyday things and keep life simple.",
+    "Coffee, family time, and way too many photos on my phone.",
+    "Usually posting about food, hometown memories, and random daily wins.",
+    "Keeping up with friends and documenting the small stuff.",
+    `${firstName} posting bits of daily life, comfort food, and the occasional hometown thought.`,
+    "Mostly here for family updates, casual photos, and everyday chaos.",
+    "Collecting little memories, local recommendations, and too many camera-roll moments.",
+    "Small-town nostalgia, weekend errands, and random life updates live here.",
+    "Sharing ordinary days, favorite spots, and whatever is on my mind lately.",
+    "Trying to slow down, stay in touch, and remember to take more pictures.",
+    "Local hangouts, food photos, and tiny personal wins are basically the theme here.",
+    "Equal parts daily check-in, soft nostalgia, and accidental photo dump.",
+    "Mostly posting life lately: familiar places, good meals, and small happy moments.",
+    "A little bit of home, a little bit of now, and a lot of everyday updates.",
+    "Just keeping track of life one photo, memory, and random thought at a time."
+  ];
+
+  return faker.helpers.arrayElement(bioTemplates);
 }
