@@ -86,6 +86,40 @@ function generateVisualAnchor(userIndex) {
   };
 }
 
+/**
+ * Creates a short profile bio through local AI when available, otherwise falls back to templates.
+ *
+ * @param {object} profileSeed - Synthetic profile facts.
+ * @returns {Promise<string>} The generated or fallback bio.
+ */
 async function createProfileBio(profileSeed) {
+  if (localBioUnavailableForRun) {
+    return createShortBio(profileSeed.firstName);
+  }
+
+  try {
+    const generatedBio = await generateLocalBio({
+      fullName: profileSeed.fullName,
+      hometown: profileSeed.hometown,
+      highSchool: profileSeed.highSchool,
+      workplace: profileSeed.workplace,
+      petName: profileSeed.petName
+    });
+
+    if (generatedBio) {
+      return generatedBio;
+    }
+  } catch (error) {
+    localBioUnavailableForRun = true;
+
+    if (!hasLoggedLocalBioFallback) {
+      hasLoggedLocalBioFallback = true;
+      logger.error(
+        "bio",
+        `Local bio generation failed; falling back to template bios for the rest of this run. ${error.message}`
+      );
+    }
+  }
+
   return createShortBio(profileSeed.firstName);
 }
