@@ -25,3 +25,17 @@ const PET_APPEARANCES = [
   { species: "bird", description: "a bright blue and yellow parakeet with a white face, blue cheek patches, and yellow wing accents" },
   { species: "hamster", description: "a small golden hamster with a cream belly, round black eyes, and chubby cheek pouches" }
 ];
+
+async function generateProfile(userIndex) {
+  return {
+    user_id: `user_${userIndex}`,
+    fullName: "Test User",
+    hometown: "Testville, TS",
+    highSchool: "Test High School",
+    workplace: null,
+    bio: "Temporary bio",
+    petName: "Buddy",
+    visualAnchor: { seed: userIndex, petSpecies: "dog", petAppearance: "a friendly dog" },
+    profileImageRelativePath: null
+  };
+}
