@@ -85,3 +85,7 @@ function generateVisualAnchor(userIndex) {
     petAppearance: petEntry.description
   };
 }
+
+async function createProfileBio(profileSeed) {
+  return createShortBio(profileSeed.firstName);
+}
