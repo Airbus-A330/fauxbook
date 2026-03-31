@@ -169,3 +169,7 @@ function pickHighSchoolSuffix() {
     "Academy"
   ]);
 }
+
+module.exports = {
+  generateProfile
+};
