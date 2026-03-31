@@ -154,6 +154,18 @@ function createShortBio(firstName) {
   return faker.helpers.arrayElement(bioTemplates);
 }
 
+/**
+ * Selects a natural-sounding high school suffix.
+ *
+ * @returns {string} A school suffix phrase.
+ */
 function pickHighSchoolSuffix() {
-  return "High School";
+  // Mix several school name styles so the generated profiles do not feel uniform.
+  return faker.helpers.arrayElement([
+    "High School",
+    "Central High",
+    "West High School",
+    "Northview High School",
+    "Academy"
+  ]);
 }
