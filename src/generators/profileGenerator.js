@@ -153,3 +153,7 @@ function createShortBio(firstName) {
 
   return faker.helpers.arrayElement(bioTemplates);
 }
+
+function pickHighSchoolSuffix() {
+  return "High School";
+}
