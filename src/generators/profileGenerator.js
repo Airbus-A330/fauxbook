@@ -26,16 +26,41 @@ const PET_APPEARANCES = [
   { species: "hamster", description: "a small golden hamster with a cream belly, round black eyes, and chubby cheek pouches" }
 ];
 
+/**
+ * Creates one synthetic user profile with realistic-looking background details.
+ *
+ * @param {number} userIndex - The one-based user index.
+ * @returns {Promise<object>} A synthetic social media profile.
+ */
 async function generateProfile(userIndex) {
+  // Generate names first so the rest of the profile can stay internally consistent.
+  const firstName = faker.person.firstName();
+  const lastName = faker.person.lastName();
+  const hometown = `${faker.location.city()}, ${faker.location.state({ abbreviated: true })}`;
+  const highSchool = `${faker.location.city()} ${pickHighSchoolSuffix()}`;
+  const workplace = faker.datatype.boolean(0.65) ? faker.company.name() : null;
+  const petName = faker.animal.petName();
+  const fullName = `${firstName} ${lastName}`;
+  const visualAnchor = generateVisualAnchor(userIndex);
+  const bio = await createProfileBio({
+    firstName,
+    fullName,
+    hometown,
+    highSchool,
+    workplace,
+    petName
+  });
+
   return {
+    // Give each profile a stable synthetic identifier for downstream file names.
     user_id: `user_${userIndex}`,
-    fullName: "Test User",
-    hometown: "Testville, TS",
-    highSchool: "Test High School",
-    workplace: null,
-    bio: "Temporary bio",
-    petName: "Buddy",
-    visualAnchor: { seed: userIndex, petSpecies: "dog", petAppearance: "a friendly dog" },
+    fullName,
+    hometown,
+    highSchool,
+    workplace,
+    bio,
+    petName,
+    visualAnchor,
     profileImageRelativePath: null
   };
 }
