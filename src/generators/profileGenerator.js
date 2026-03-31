@@ -65,6 +65,23 @@ async function generateProfile(userIndex) {
   };
 }
 
+/**
+ * Builds a per-user visual anchor that keeps all images for one user cohesive
+ * while ensuring each user's images are visually distinct from every other user's.
+ *
+ * @param {number} userIndex - The one-based user index.
+ * @returns {object} A visual anchor with seed and pet appearance.
+ */
 function generateVisualAnchor(userIndex) {
-  return { seed: userIndex, petSpecies: "dog", petAppearance: "a friendly dog" };
+  // Spread seeds far apart so users never share a visual style neighborhood.
+  const seed = (userIndex * 73856 + 12347) % 999983;
+
+  // Pick a pet appearance that differs per user by rotating through the pool.
+  const petEntry = PET_APPEARANCES[(userIndex - 1) % PET_APPEARANCES.length];
+
+  return {
+    seed,
+    petSpecies: petEntry.species,
+    petAppearance: petEntry.description
+  };
 }
