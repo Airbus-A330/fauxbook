@@ -64,3 +64,7 @@ async function generateProfile(userIndex) {
     profileImageRelativePath: null
   };
 }
+
+function generateVisualAnchor(userIndex) {
+  return { seed: userIndex, petSpecies: "dog", petAppearance: "a friendly dog" };
+}
