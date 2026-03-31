@@ -123,3 +123,7 @@ async function createProfileBio(profileSeed) {
 
   return createShortBio(profileSeed.firstName);
 }
+
+function createShortBio(firstName) {
+  return `${firstName} temporary bio.`;
+}
