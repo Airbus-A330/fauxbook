@@ -12,3 +12,7 @@ let localPostsUnavailableForRun = false;
 let hasLoggedLocalPostFallback = false;
 let localImagePromptsUnavailableForRun = false;
 let hasLoggedLocalImagePromptFallback = false;
+
+async function generatePostsForProfile(profile, generationOptions) {
+  return [];
+}
