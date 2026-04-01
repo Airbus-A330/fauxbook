@@ -105,3 +105,7 @@ function choosePostType(postIndex, totalPosts) {
 
   return pickOne(["neutral", "pet", "location", "school"]);
 }
+
+async function createPostText(postType, profile, styleOptions) {
+  return "Temporary post.";
+}
