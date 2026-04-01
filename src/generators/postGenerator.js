@@ -195,3 +195,7 @@ async function createPostText(postType, profile, styleOptions) {
 
   return decoratePostText(buildNeutralPost(), postType, profile, styleOptions);
 }
+
+function buildNeutralPost() {
+  return "Temporary neutral post.";
+}
