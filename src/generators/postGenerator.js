@@ -303,3 +303,58 @@ function getEmojisForPost(postType) {
 
   return ["\u2615", "\u2728", "\u{1F602}", "\u{1F4F8}"];
 }
+
+/**
+ * Creates a realistic smartphone-style image prompt based on post content.
+ * All prompts for one user embed the same visual anchor so images are cohesive
+ * within the user's set while remaining distinct from every other user's set.
+ *
+ * @param {string} text - The post text.
+ * @param {object} labels - The detected label flags.
+ * @param {object} profile - The synthetic user profile (must include visualAnchor).
+ * @returns {Promise<string>} The image generation prompt.
+ */
+// Maps keyword patterns found in post text to a matching visual subject.
+// Checked in order ? first match wins.
+const POST_VISUAL_PATTERNS = [
+  { words: ["bed", "sleep", "midnight", "awake", "tired", "insomnia"],
+    subject: "dimly lit bedroom at night, person lying in bed, warm bedside lamp, rumpled cotton sheets, intimate and quiet" },
+  { words: ["laundry", "washing", "dryer", "folding", "clothes"],
+    subject: "neatly folded laundry stacked on a bed, bright natural bedroom light, real domestic detail" },
+  { words: ["kitchen", "dishes", "chores", "swept", "clean", "tidy"],
+    subject: "tidy kitchen counter with morning sunlight coming through a window, coffee mug nearby, lived-in feel" },
+  { words: ["drawer", "organiz", "closet", "shelf", "sort"],
+    subject: "open drawer with neatly sorted everyday items, shallow depth of field, warm indoor light" },
+  { words: ["playlist", "music", "song", "headphones", "listening"],
+    subject: "person relaxing on a couch with over-ear headphones, eyes closed, warm living room afternoon light" },
+  { words: ["takeout", "pizza", "delivery", "ordered food", "chinese", "thai"],
+    subject: "open takeout containers on a coffee table, casual living room setting, overhead angle, realistic food" },
+  { words: ["errand", "store", "shopping", "groceries", "market"],
+    subject: "person walking out of a small grocery store carrying a bag, overcast daylight, suburban street" },
+  { words: ["parked", "parking", "car", "driving", "road"],
+    subject: "ordinary sedan parked on a quiet tree-lined residential street, soft afternoon light" },
+  { words: ["email", "laptop", "work", "desk", "productive", "typing"],
+    subject: "laptop open on a wooden kitchen table, coffee mug beside it, diffuse window light, home office feel" },
+  { words: ["phone", "scroll", "camera roll", "screenshot", "notifications"],
+    subject: "close-up of hands holding a smartphone, screen glow, soft indoor ambient light, cozy setting" },
+  { words: ["couch", "sofa", "tv", "movie", "nothing", "blank"],
+    subject: "cozy couch with a soft throw blanket, warm lamp light, quiet living room, no people" },
+  { words: ["quiet evening", "evening", "winding down", "relax"],
+    subject: "calm living room in the evening, one lamp on, mug on the side table, low warm light" },
+  { words: ["weather", "sunny", "rain", "cloudy", "outside", "window"],
+    subject: "view from inside looking out a rain-streaked or sun-lit window onto a quiet street, natural light" },
+  { words: ["treat", "snack", "dessert", "ice cream", "chocolate"],
+    subject: "small dessert or snack on a white plate on a kitchen counter, soft natural light, close-up" },
+  { words: ["weekend", "saturday", "sunday", "morning", "slow morning"],
+    subject: "sunlit weekend morning, ceramic mug on a windowsill, soft golden hour light, peaceful and still" },
+  { words: ["coffee", "latte", "espresso", "cafe", "cup"],
+    subject: "ceramic coffee mug on a wooden cafe table, steam rising, warm morning light, shallow depth of field" },
+  { words: ["dinner", "lunch", "meal", "cooking", "recipe", "food"],
+    subject: "homemade plate of food on a kitchen table, realistic plating, warm overhead light, fork beside the plate" },
+  { words: ["walk", "stroll", "sidewalk", "neighborhood", "block"],
+    subject: "quiet residential sidewalk, person walking away in casual clothing, dappled afternoon light through trees" },
+  { words: ["memory", "photo", "throwback", "old", "remember", "nostalgia"],
+    subject: "faded printed photograph on a wooden table, soft diffused light, nostalgic and still" },
+  { words: ["win", "proud", "accomplished", "finished", "done", "crossed off"],
+    subject: "person leaning back in a chair at a tidy desk, relaxed satisfied posture, warm indoor light" }
+];
