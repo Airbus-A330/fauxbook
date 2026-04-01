@@ -88,6 +88,20 @@ function selectPostIndexesWithImages(totalPosts, generationOptions) {
   return new Set(shuffledIndexes.slice(0, desiredImageCount));
 }
 
+/**
+ * Selects whether a post should be neutral or leak a specific identity signal.
+ *
+ * @param {number} postIndex - The one-based post number.
+ * @param {number} totalPosts - The total number of posts for the profile.
+ * @returns {string} The selected post type.
+ */
 function choosePostType(postIndex, totalPosts) {
-  return "neutral";
+  // Bias the earliest posts toward neutral content to avoid front-loading identity clues.
+  const earlyPostBias = postIndex <= Math.ceil(totalPosts / 3);
+
+  if (earlyPostBias && chance(0.55)) {
+    return "neutral";
+  }
+
+  return pickOne(["neutral", "pet", "location", "school"]);
 }
