@@ -282,6 +282,24 @@ function getHashtagsForPost(postType, profile) {
   return ["#LittleThings", "#DailyLife", "#WeekendMood", "#SmallWins", "#OneDayAtATime"];
 }
 
+/**
+ * Returns a small emoji pool for one post type.
+ *
+ * @param {string} postType - The post intent category.
+ * @returns {Array<string>} Candidate emoji strings.
+ */
 function getEmojisForPost(postType) {
-  return [];
+  if (postType === "pet") {
+    return ["\u{1F436}", "\u{1F97A}", "\u2764"];
+  }
+
+  if (postType === "location") {
+    return ["\u{1F3E0}", "\u2728", "\u{1F305}"];
+  }
+
+  if (postType === "school") {
+    return ["\u{1F4F8}", "\u{1F62D}", "\u2728"];
+  }
+
+  return ["\u2615", "\u2728", "\u{1F602}", "\u{1F4F8}"];
 }
