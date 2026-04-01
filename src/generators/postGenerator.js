@@ -358,3 +358,7 @@ const POST_VISUAL_PATTERNS = [
   { words: ["win", "proud", "accomplished", "finished", "done", "crossed off"],
     subject: "person leaning back in a chair at a tidy desk, relaxed satisfied posture, warm indoor light" }
 ];
+
+async function createImagePrompt(text, labels, profile) {
+  return "RAW photo, temporary placeholder scene";
+}
