@@ -281,3 +281,7 @@ function getHashtagsForPost(postType, profile) {
 
   return ["#LittleThings", "#DailyLife", "#WeekendMood", "#SmallWins", "#OneDayAtATime"];
 }
+
+function getEmojisForPost(postType) {
+  return [];
+}
