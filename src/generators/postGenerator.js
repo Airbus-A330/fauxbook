@@ -13,6 +13,49 @@ let hasLoggedLocalPostFallback = false;
 let localImagePromptsUnavailableForRun = false;
 let hasLoggedLocalImagePromptFallback = false;
 
+/**
+ * Generates a realistic list of synthetic posts for one profile.
+ *
+ * @param {object} profile - The user profile used to personalize posts.
+ * @param {object} generationOptions - Runtime settings from the CLI.
+ * @returns {Promise<Array<object>>} The generated post list.
+ */
 async function generatePostsForProfile(profile, generationOptions) {
-  return [];
+  // Pick a post count inside the configured range so each profile feels varied.
+  const totalPosts = randomInteger(
+    generationOptions.minimumPostsPerUser,
+    generationOptions.maximumPostsPerUser
+  );
+  const postIndexesWithImages = selectPostIndexesWithImages(totalPosts, generationOptions);
+  const posts = [];
+
+  for (let postIndex = 1; postIndex <= totalPosts; postIndex += 1) {
+    // Build each post from a timestamp, a content type, and optional image metadata.
+    const timestamp = faker.date.recent({ days: 30 });
+    const postType = choosePostType(postIndex, totalPosts);
+    const allowHashtags = chance(HASHTAG_PROBABILITY);
+    const allowEmojis = chance(EMOJI_PROBABILITY);
+    const text = await createPostText(postType, profile, { allowHashtags, allowEmojis });
+    const labels = createLabelsFromText(text, profile);
+    const shouldIncludeImage = postIndexesWithImages.has(postIndex);
+    const imagePrompt = shouldIncludeImage
+      ? await createImagePrompt(text, labels, profile)
+      : null;
+
+    posts.push({
+      post_id: `${profile.user_id}_post_${postIndex}`,
+      text,
+      imagePrompt,
+      imageRelativePath: null,
+      timestamp: timestamp.toISOString(),
+      displayTimestamp: formatRelativeTimeFromDate(timestamp),
+      likesCount: generationOptions.includeEngagementMetrics ? randomInteger(0, 420) : null,
+      commentsCount: generationOptions.includeEngagementMetrics ? randomInteger(0, 65) : null,
+      labels
+    });
+  }
+
+  return posts.sort((leftPost, rightPost) =>
+    new Date(rightPost.timestamp).getTime() - new Date(leftPost.timestamp).getTime()
+  );
 }
