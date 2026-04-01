@@ -259,6 +259,25 @@ function decoratePostText(text, postType, profile, styleOptions) {
   return renderedText.trim();
 }
 
+/**
+ * Returns a small topic-aware hashtag pool for one post type.
+ *
+ * @param {string} postType - The post intent category.
+ * @param {object} profile - The synthetic user profile.
+ * @returns {Array<string>} Candidate hashtags.
+ */
 function getHashtagsForPost(postType, profile) {
-  return [];
+  if (postType === "pet") {
+    return ["#PetMemories", "#MissThatFace", "#LittleBuddy", "#OldPhotos"];
+  }
+
+  if (postType === "location") {
+    return ["#BackHome", "#HometownDays", "#LocalFavorites", "#SmallTownEnergy"];
+  }
+
+  if (postType === "school") {
+    return ["#Throwback", "#OldSchoolMemories", "#ThoseWereTheDays", "#MemoryLane"];
+  }
+
+  return ["#LittleThings", "#DailyLife", "#WeekendMood", "#SmallWins", "#OneDayAtATime"];
 }
