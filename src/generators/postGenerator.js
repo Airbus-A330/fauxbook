@@ -196,6 +196,40 @@ async function createPostText(postType, profile, styleOptions) {
   return decoratePostText(buildNeutralPost(), postType, profile, styleOptions);
 }
 
+/**
+ * Creates a neutral post that adds realistic noise to the dataset.
+ *
+ * @returns {string} Casual neutral text without direct identity leakage.
+ */
 function buildNeutralPost() {
-  return "Temporary neutral post.";
+  // Use generic everyday updates so the dataset contains plenty of non-identifying noise.
+  const neutralTemplates = [
+    "Coffee actually fixed my mood this morning and I am choosing to count that as a win.",
+    "Made dinner without checking the recipe every five seconds, so personal growth is happening.",
+    "I keep telling myself I will go to bed early and then somehow it is midnight again.",
+    "Beautiful weather today, so naturally I spent half of it inside doing chores.",
+    "Tiny weekend reset: laundry done, kitchen clean, brain still loading.",
+    "Some days you just need a long walk and a playlist you forgot you loved.",
+    "Tried a new takeout place tonight and I am already thinking about leftovers.",
+    "Phone camera roll is just food, screenshots, and accidental ceiling pictures at this point.",
+    "Ran one errand and somehow turned it into a full afternoon adventure.",
+    "Today had very strong 'answer one email and then stare into the distance' energy.",
+    "I am once again pretending that reorganizing one drawer counts as getting my life together.",
+    "There should be a reward system for doing boring adult tasks without complaining, even a little.",
+    "The plan was to be productive all day, but the day had other ideas.",
+    "A good playlist can really carry a person through chores they absolutely did not want to do.",
+    "Some days feel chaotic and some days feel soft, and today somehow managed to be both.",
+    "Went out for one thing and came home with five unrelated things, so that felt on brand.",
+    "I love a quiet evening when nobody needs anything from me and the kitchen is already clean.",
+    "The best part of today was probably doing absolutely nothing for a few uninterrupted minutes.",
+    "A small treat and a walk around the block solved more than I expected today.",
+    "My sense of time has been questionable lately, but at least I remembered where I parked.",
+    "There is something deeply healing about finally crossing off the weird little task you have ignored for days.",
+    "Today was not glamorous, but it was solid, and honestly that counts for a lot."
+  ];
+  const sentenceCount = randomInteger(1, 3);
+  // Shuffle first so repeated runs do not reuse the same neutral phrasing order.
+  const selectedSentences = faker.helpers.shuffle(neutralTemplates).slice(0, sentenceCount);
+
+  return selectedSentences.join(" ");
 }
