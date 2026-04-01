@@ -258,3 +258,7 @@ function decoratePostText(text, postType, profile, styleOptions) {
 
   return renderedText.trim();
 }
+
+function getHashtagsForPost(postType, profile) {
+  return [];
+}
