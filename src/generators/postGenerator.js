@@ -87,3 +87,7 @@ function selectPostIndexesWithImages(totalPosts, generationOptions) {
 
   return new Set(shuffledIndexes.slice(0, desiredImageCount));
 }
+
+function choosePostType(postIndex, totalPosts) {
+  return "neutral";
+}
