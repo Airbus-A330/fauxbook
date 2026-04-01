@@ -233,3 +233,7 @@ function buildNeutralPost() {
 
   return selectedSentences.join(" ");
 }
+
+function decoratePostText(text, postType, profile, styleOptions) {
+  return text;
+}
