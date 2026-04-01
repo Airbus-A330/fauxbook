@@ -360,5 +360,55 @@ const POST_VISUAL_PATTERNS = [
 ];
 
 async function createImagePrompt(text, labels, profile) {
-  return "RAW photo, temporary placeholder scene";
+  const { petAppearance } = profile.visualAnchor || {};
+  const lower = text.toLowerCase();
+
+  // Try Ollama first ? it reads the actual post text and generates a matched scene.
+  if (!localImagePromptsUnavailableForRun) {
+    try {
+      const generatedPrompt = await generateLocalImagePrompt({ text, labels, profile });
+
+      if (generatedPrompt) {
+        return [
+          "RAW photo, candid smartphone photography",
+          generatedPrompt,
+          "photorealistic, 4K, sharp focus, natural colors, no text, no watermark"
+        ].join(", ");
+      }
+    } catch (error) {
+      localImagePromptsUnavailableForRun = true;
+
+      if (!hasLoggedLocalImagePromptFallback) {
+        hasLoggedLocalImagePromptFallback = true;
+        logger.error(
+          "image-prompt",
+          `Local image-prompt generation failed; falling back to template image prompts for the rest of this run. ${error.message}`
+        );
+      }
+    }
+  }
+
+  // Fallback: keyword/label-based template matching.
+  let subjectClause;
+
+  if (labels.pet) {
+    subjectClause = `${petAppearance || "a friendly household pet"}, relaxed natural pose, soft indoor light, shallow depth of field, fur detail visible`;
+  } else if (labels.location) {
+    subjectClause = `real street or local cafe near a small American town, one clear scene, overcast or golden hour light, authentic and unposed`;
+  } else if (labels.school) {
+    subjectClause = "a few adults outdoors near a school building, casual reunion, candid framing, natural daylight";
+  } else {
+    const match = POST_VISUAL_PATTERNS.find(({ words }) =>
+      words.some((w) => lower.includes(w))
+    );
+    subjectClause = match
+      ? match.subject
+      : "quiet everyday home interior, one clear subject, soft natural window light, still and candid";
+  }
+
+  return [
+    "RAW photo, candid smartphone photography",
+    subjectClause,
+    "photorealistic, 4K, sharp focus, natural colors, no text, no watermark, no filters"
+  ].join(", ");
 }
