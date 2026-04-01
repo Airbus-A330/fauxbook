@@ -60,6 +60,30 @@ async function generatePostsForProfile(profile, generationOptions) {
   );
 }
 
+/**
+ * Picks which post indexes should receive images for one profile.
+ *
+ * @param {number} totalPosts - The number of posts created for the profile.
+ * @param {object} generationOptions - Runtime settings from the CLI.
+ * @returns {Set<number>} The one-based post indexes that should receive images.
+ */
 function selectPostIndexesWithImages(totalPosts, generationOptions) {
-  return new Set();
+  if (!generationOptions.includeImages || generationOptions.imagePercentage <= 0) {
+    return new Set();
+  }
+
+  const desiredImageCount = Math.min(
+    totalPosts,
+    Math.round((totalPosts * generationOptions.imagePercentage) / 100)
+  );
+
+  if (desiredImageCount <= 0) {
+    return new Set();
+  }
+
+  const shuffledIndexes = faker.helpers.shuffle(
+    Array.from({ length: totalPosts }, (_, index) => index + 1)
+  );
+
+  return new Set(shuffledIndexes.slice(0, desiredImageCount));
 }
