@@ -234,6 +234,27 @@ function buildNeutralPost() {
   return selectedSentences.join(" ");
 }
 
+/**
+ * Adds optional hashtags and emojis to a post in a sparse, topic-aware way.
+ *
+ * @param {string} text - The base post text.
+ * @param {string} postType - The post intent category.
+ * @param {object} profile - The synthetic user profile.
+ * @param {object} styleOptions - Optional style toggles for the post.
+ * @param {boolean} styleOptions.allowHashtags - Whether one hashtag may be included.
+ * @param {boolean} styleOptions.allowEmojis - Whether one emoji may be included.
+ * @returns {string} The decorated post text.
+ */
 function decoratePostText(text, postType, profile, styleOptions) {
-  return text;
+  let renderedText = text;
+
+  if (styleOptions.allowHashtags) {
+    renderedText = `${renderedText} ${pickOne(getHashtagsForPost(postType, profile))}`;
+  }
+
+  if (styleOptions.allowEmojis) {
+    renderedText = `${renderedText} ${pickOne(getEmojisForPost(postType))}`;
+  }
+
+  return renderedText.trim();
 }
