@@ -412,3 +412,7 @@ async function createImagePrompt(text, labels, profile) {
     "photorealistic, 4K, sharp focus, natural colors, no text, no watermark, no filters"
   ].join(", ");
 }
+
+module.exports = {
+  generatePostsForProfile
+};
