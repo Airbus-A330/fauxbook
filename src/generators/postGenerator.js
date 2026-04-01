@@ -59,3 +59,7 @@ async function generatePostsForProfile(profile, generationOptions) {
     new Date(rightPost.timestamp).getTime() - new Date(leftPost.timestamp).getTime()
   );
 }
+
+function selectPostIndexesWithImages(totalPosts, generationOptions) {
+  return new Set();
+}
