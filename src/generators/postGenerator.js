@@ -106,6 +106,92 @@ function choosePostType(postIndex, totalPosts) {
   return pickOne(["neutral", "pet", "location", "school"]);
 }
 
+/**
+ * Builds post text in a casual, human-like style.
+ *
+ * @param {string} postType - The post intent category.
+ * @param {object} profile - The synthetic user profile.
+ * @param {object} styleOptions - Optional style toggles for the post.
+ * @param {boolean} styleOptions.allowHashtags - Whether one hashtag may be included.
+ * @param {boolean} styleOptions.allowEmojis - Whether one emoji may be included.
+ * @returns {Promise<string>} The final post text.
+ */
 async function createPostText(postType, profile, styleOptions) {
-  return "Temporary post.";
+  if (!localPostsUnavailableForRun) {
+    try {
+      const generatedPost = await generateLocalPost({
+        postType,
+        profile,
+        allowHashtags: styleOptions.allowHashtags,
+        allowEmojis: styleOptions.allowEmojis
+      });
+
+      if (generatedPost) {
+        return generatedPost;
+      }
+    } catch (error) {
+      localPostsUnavailableForRun = true;
+
+      if (!hasLoggedLocalPostFallback) {
+        hasLoggedLocalPostFallback = true;
+        logger.error(
+          "post",
+          `Local post generation failed; falling back to template posts for the rest of this run. ${error.message}`
+        );
+      }
+    }
+  }
+
+  if (postType === "pet") {
+    // Reference the pet in a way that feels casual rather than synthetic.
+    return decoratePostText(pickOne([
+      `Had to scroll past old photos of ${profile.petName} today and now I miss that little face so much.`,
+      `${profile.petName} would have loved this weather. Still think about those walks all the time.`,
+      `Somehow every memory on my phone ends up featuring ${profile.petName} in the background.`,
+      `Found an old leash in the closet and instantly thought about ${profile.petName}.`,
+      `Every time I hear a collar jingle somewhere my brain still expects to see ${profile.petName} running over.`,
+      `There is no reason one little photo of ${profile.petName} should be able to ruin my whole afternoon, but here we are.`,
+      `Cleaning out a drawer turned into a full memory lane moment because I found one of ${profile.petName}'s old toys.`,
+      `I still catch myself looking toward the door like ${profile.petName} is about to come bouncing in.`,
+      `Not to be dramatic, but ${profile.petName} really made every ordinary day better.`,
+      `Saw someone walking a pet that looked a little like ${profile.petName} and immediately got emotional.`,
+      `The camera roll keeps reminding me that ${profile.petName} somehow managed to be in every important moment.`
+    ]), postType, profile, styleOptions);
+  }
+
+  if (postType === "location") {
+    // Mention the hometown with the kind of phrasing a real post might use.
+    return decoratePostText(pickOne([
+      `Back in ${profile.hometown} for the day and it still feels like home the second I get into town.`,
+      `There is something about sunsets in ${profile.hometown} that still gets me every time.`,
+      `Ran into someone from ${profile.hometown} today and ended up talking for half an hour.`,
+      `Little local spots around ${profile.hometown} still beat anywhere else for comfort food.`,
+      `Every visit to ${profile.hometown} turns into at least three unplanned stops and one long conversation.`,
+      `You can say what you want, but nothing feels quite like driving through ${profile.hometown} after being away.`,
+      `Passed through ${profile.hometown} today and suddenly every old memory came back at once.`,
+      `There is a very specific kind of comfort that only exists in ${profile.hometown}.`,
+      `Spent a little time around ${profile.hometown} today and my mood improved immediately.`,
+      `Some places really do stay with you, and ${profile.hometown} is one of them for me.`,
+      `The older I get, the more I appreciate the quiet little things around ${profile.hometown}.`
+    ]), postType, profile, styleOptions);
+  }
+
+  if (postType === "school") {
+    // Leak the school signal through nostalgia instead of a direct statement.
+    return decoratePostText(pickOne([
+      `Saw a throwback photo from ${profile.highSchool} and immediately felt a hundred years older.`,
+      `A few of us from ${profile.highSchool} are somehow still telling the same stories years later.`,
+      `Funny how one hallway at ${profile.highSchool} can live in your memory forever.`,
+      `Someone mentioned ${profile.highSchool} today and I could instantly picture the old gym.`,
+      `It is wild how hearing ${profile.highSchool} out loud can transport me back in half a second.`,
+      `Some memories from ${profile.highSchool} are apparently permanent whether I asked for that or not.`,
+      `I do not miss being tired all the time, but I do miss certain little parts of ${profile.highSchool}.`,
+      `A random conversation about ${profile.highSchool} turned into a full nostalgia spiral today.`,
+      `There are probably people from ${profile.highSchool} who would still recognize me by my laugh alone.`,
+      `One old photo from ${profile.highSchool} was enough to unlock an entire era in my head.`,
+      `I still remember exactly how the air felt walking into ${profile.highSchool} on the first cold morning of the year.`
+    ]), postType, profile, styleOptions);
+  }
+
+  return decoratePostText(buildNeutralPost(), postType, profile, styleOptions);
 }
