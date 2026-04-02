@@ -11,3 +11,13 @@
       <header class="top-bar">
         <div class="top-bar__brand">Fauxbook</div>
       </header>
+
+      <main class="feed-layout">
+        {{#if generationWarnings.length}}
+          <section class="generation-status" aria-label="Generation warnings">
+            <strong>Generation notes:</strong>
+            {{#each generationWarnings}}
+              <div>{{this}}</div>
+            {{/each}}
+          </section>
+        {{/if}}
