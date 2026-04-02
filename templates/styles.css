@@ -58,3 +58,9 @@ body {
   position: sticky;
   top: 24px;
 }
+
+.profile-card__avatar,
+.post-card__avatar {
+  object-fit: cover;
+  background: #dfe3ea;
+}
