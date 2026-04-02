@@ -64,3 +64,11 @@ body {
   object-fit: cover;
   background: #dfe3ea;
 }
+
+.profile-card__avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  display: block;
+  margin-bottom: 16px;
+}
