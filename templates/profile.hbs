@@ -72,3 +72,19 @@
               {{#if imageRelativePath}}
                 <img class="post-card__image" src="{{imageRelativePath}}" alt="Post visual" />
               {{/if}}
+
+              <div class="post-card__footer">
+                {{#if likesCount}}
+                  <span>{{likesCount}} likes</span>
+                {{/if}}
+                {{#if commentsCount}}
+                  <span>{{commentsCount}} comments</span>
+                {{/if}}
+              </div>
+            </article>
+          {{/each}}
+        </section>
+      </main>
+    </div>
+  </body>
+  </html>
