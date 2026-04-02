@@ -21,3 +21,15 @@
             {{/each}}
           </section>
         {{/if}}
+
+        <aside class="profile-panel">
+          <div class="profile-card">
+            {{#if profile.profileImageRelativePath}}
+              <img
+                class="profile-card__avatar"
+                src="{{profile.profileImageRelativePath}}"
+                alt="{{profile.fullName}} profile"
+              />
+            {{else}}
+              <div class="profile-card__avatar profile-card__avatar--placeholder">No Image</div>
+            {{/if}}
