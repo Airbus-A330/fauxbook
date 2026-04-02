@@ -85,3 +85,9 @@ body {
   margin: 0 0 8px;
   font-size: 28px;
 }
+
+.profile-card__bio {
+  margin: 0 0 16px;
+  line-height: 1.5;
+  color: #4f5d6b;
+}
