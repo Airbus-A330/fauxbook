@@ -102,3 +102,7 @@ body {
   display: grid;
   gap: 16px;
 }
+
+.post-card {
+  padding: 18px;
+}
