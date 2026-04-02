@@ -91,3 +91,9 @@ body {
   line-height: 1.5;
   color: #4f5d6b;
 }
+
+.profile-card__details {
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+}
