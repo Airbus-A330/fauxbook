@@ -46,3 +46,17 @@
             </div>
           </div>
         </aside>
+
+        <section class="feed-panel">
+          {{#each posts}}
+            <article class="post-card">
+              <div class="post-card__header">
+                {{#if ../profile.profileImageRelativePath}}
+                  <img
+                    class="post-card__avatar"
+                    src="{{../profile.profileImageRelativePath}}"
+                    alt="{{../profile.fullName}} avatar"
+                  />
+                {{else}}
+                  <div class="post-card__avatar post-card__avatar--placeholder"></div>
+                {{/if}}
