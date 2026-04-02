@@ -30,3 +30,13 @@ body {
   gap: 24px;
   padding: 0 16px 32px;
 }
+
+.generation-status {
+  grid-column: 1 / -1;
+  background: #fff8e8;
+  border: 1px solid #f0d79a;
+  color: #6a4b00;
+  border-radius: 14px;
+  padding: 14px 16px;
+  line-height: 1.5;
+}
