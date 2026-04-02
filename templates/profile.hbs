@@ -68,3 +68,7 @@
               </div>
 
               <div class="post-card__text">{{{renderPostText text}}}</div>
+
+              {{#if imageRelativePath}}
+                <img class="post-card__image" src="{{imageRelativePath}}" alt="Post visual" />
+              {{/if}}
