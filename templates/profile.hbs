@@ -36,3 +36,13 @@
 
             <h1 class="profile-card__name">{{profile.fullName}}</h1>
             <p class="profile-card__bio">{{profile.bio}}</p>
+
+            <div class="profile-card__details">
+              <div><strong>Hometown:</strong> {{profile.hometown}}</div>
+              <div><strong>High School:</strong> {{profile.highSchool}}</div>
+              {{#if profile.workplace}}
+                <div><strong>Workplace:</strong> {{profile.workplace}}</div>
+              {{/if}}
+            </div>
+          </div>
+        </aside>
