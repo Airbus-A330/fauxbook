@@ -119,3 +119,7 @@ body {
   height: 48px;
   border-radius: 50%;
 }
+
+.post-card__name {
+  font-weight: 700;
+}
