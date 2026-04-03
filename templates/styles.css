@@ -169,3 +169,8 @@ body {
   .feed-layout {
     grid-template-columns: 1fr;
   }
+
+  .profile-card {
+    position: static;
+  }
+}
