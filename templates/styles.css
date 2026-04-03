@@ -106,3 +106,10 @@ body {
 .post-card {
   padding: 18px;
 }
+
+.post-card__header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
