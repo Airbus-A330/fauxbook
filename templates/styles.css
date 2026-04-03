@@ -141,3 +141,7 @@ body {
   text-decoration: none;
   font-weight: 600;
 }
+
+.post-card__hashtag:hover {
+  text-decoration: underline;
+}
