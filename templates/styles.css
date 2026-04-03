@@ -129,3 +129,9 @@ body {
   color: #657281;
   font-size: 13px;
 }
+
+.post-card__text {
+  font-size: 16px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
