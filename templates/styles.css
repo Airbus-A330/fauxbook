@@ -123,3 +123,9 @@ body {
 .post-card__name {
   font-weight: 700;
 }
+
+.post-card__timestamp {
+  margin-top: 3px;
+  color: #657281;
+  font-size: 13px;
+}
