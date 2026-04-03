@@ -154,3 +154,13 @@ body {
   margin-top: 14px;
   border-radius: 14px;
 }
+
+.post-card__footer {
+  display: flex;
+  gap: 18px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e6e9ee;
+  color: #657281;
+  font-size: 14px;
+}
