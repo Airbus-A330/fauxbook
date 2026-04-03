@@ -135,3 +135,9 @@ body {
   line-height: 1.55;
   white-space: pre-wrap;
 }
+
+.post-card__hashtag {
+  color: #1870f2;
+  text-decoration: none;
+  font-weight: 600;
+}
