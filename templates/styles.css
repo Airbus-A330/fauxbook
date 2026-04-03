@@ -145,3 +145,12 @@ body {
 .post-card__hashtag:hover {
   text-decoration: underline;
 }
+
+.post-card__image {
+  display: block;
+  max-width: 480px;
+  width: 100%;
+  height: auto;
+  margin-top: 14px;
+  border-radius: 14px;
+}
