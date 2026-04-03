@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{profile.fullName}}</title>
+    <style>{{{css}}}</style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="top-bar">
+        <div class="top-bar__brand">Fauxbook</div>
+      </header>
+
+      <main class="feed-layout">
+        {{#if generationWarnings.length}}
+          <section class="generation-status" aria-label="Generation warnings">
+            <strong>Generation notes:</strong>
+            {{#each generationWarnings}}
+              <div>{{this}}</div>
+            {{/each}}
+          </section>
+        {{/if}}
+
+        <aside class="profile-panel">
+          <div class="profile-card">
+            {{#if profile.profileImageRelativePath}}
+              <img
+                class="profile-card__avatar"
+                src="{{profile.profileImageRelativePath}}"
+                alt="{{profile.fullName}} profile"
+              />
+            {{else}}
+              <div class="profile-card__avatar profile-card__avatar--placeholder">No Image</div>
+            {{/if}}
+
+            <h1 class="profile-card__name">{{profile.fullName}}</h1>
+            <p class="profile-card__bio">{{profile.bio}}</p>
+
+            <div class="profile-card__details">
+              <div><strong>Hometown:</strong> {{profile.hometown}}</div>
+              <div><strong>High School:</strong> {{profile.highSchool}}</div>
+              {{#if profile.workplace}}
+                <div><strong>Workplace:</strong> {{profile.workplace}}</div>
+              {{/if}}
+            </div>
+          </div>
+        </aside>
+
+        <section class="feed-panel">
+          {{#each posts}}
+            <article class="post-card">
+              <div class="post-card__header">
+                {{#if ../profile.profileImageRelativePath}}
+                  <img
+                    class="post-card__avatar"
+                    src="{{../profile.profileImageRelativePath}}"
+                    alt="{{../profile.fullName}} avatar"
+                  />
+                {{else}}
+                  <div class="post-card__avatar post-card__avatar--placeholder"></div>
+                {{/if}}
+
+                <div>
+                  <div class="post-card__name">{{../profile.fullName}}</div>
+                  <div class="post-card__timestamp">{{displayTimestamp}}</div>
+                </div>
+              </div>
+
+              <div class="post-card__text">{{{renderPostText text}}}</div>
+
+              {{#if imageRelativePath}}
+                <img class="post-card__image" src="{{imageRelativePath}}" alt="Post visual" />
+              {{/if}}
+
+              <div class="post-card__footer">
+                {{#if likesCount}}
+                  <span>{{likesCount}} likes</span>
+                {{/if}}
+                {{#if commentsCount}}
+                  <span>{{commentsCount}} comments</span>
+                {{/if}}
+              </div>
+            </article>
+          {{/each}}
+        </section>
+      </main>
+    </div>
+  </body>
+  </html>
