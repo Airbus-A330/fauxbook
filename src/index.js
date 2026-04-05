@@ -209,6 +209,43 @@ async function generateProfileImage(profile, userIndex, imagesDirectory, progres
   });
 }
 
+/**
+ * Generates synthetic post images for posts that contain prompts.
+ *
+ * @param {Array<object>} posts - The posts for one profile.
+ * @param {number} userIndex - The one-based user index.
+ * @param {string} imagesDirectory - The absolute output image directory.
+ * @param {object} progressDisplay - Active CLI progress bars.
+ * @returns {Promise<void>} Resolves when all image generation finishes.
+ */
 async function generatePostImages(posts, userIndex, imagesDirectory, progressDisplay, profile) {
-  return;
+  const totalPostImages = countPlannedPostImages(posts);
+  const { seed } = profile.visualAnchor;
+  let completedPostImages = 0;
+
+  for (let postIndex = 0; postIndex < posts.length; postIndex += 1) {
+    // Skip posts that were not assigned an image prompt.
+    const post = posts[postIndex];
+
+    if (!post.imagePrompt) {
+      continue;
+    }
+
+    // Reuse the post index in the file name so each generated asset stays predictable.
+    const imageFileName = `user_${userIndex}_post_${postIndex + 1}.png`;
+    const outputImagePath = path.join(imagesDirectory, imageFileName);
+
+    await runImageGenerationTask(progressDisplay, {
+      label: `User ${userIndex} post image ${completedPostImages + 1}/${totalPostImages}`,
+      startTask: `Generating post image ${completedPostImages + 1}/${totalPostImages}`,
+      successTask: `Generated post image ${completedPostImages + 1}/${totalPostImages}`,
+      prompt: post.imagePrompt,
+      outputImagePath,
+      width: 512,
+      height: 384,
+      seed: seed + postIndex + 1
+    });
+
+    completedPostImages += 1;
+  }
 }
