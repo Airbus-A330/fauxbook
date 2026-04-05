@@ -343,3 +343,13 @@ async function exportDeferredPdfs(
 
   progressDisplay.userTaskBar.complete("All PDFs exported");
 }
+
+async function generateUserBundle(options) {
+  return {
+    profile: await generateProfile(options.userIndex),
+    posts: [],
+    userIndex: options.userIndex,
+    htmlOutputPath: "",
+    pdfOutputPath: ""
+  };
+}
