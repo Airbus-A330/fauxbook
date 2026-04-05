@@ -307,11 +307,39 @@ async function generateDeferredImages(
   progressDisplay.imageBar.complete("No pending image work");
 }
 
+/**
+ * Exports PDFs after HTML and optional image generation have completed.
+ *
+ * @param {Array<object>} deferredImageJobs - Per-user output metadata queued during the main pass.
+ * @param {number} totalUsers - The number of users in the run.
+ * @param {object} progressDisplay - Active CLI progress bars.
+ * @param {boolean} includePdfExports - Whether PDF export is enabled for the run.
+ * @returns {Promise<void>} Resolves when the deferred PDF phase is complete.
+ */
 async function exportDeferredPdfs(
   deferredImageJobs,
   _totalUsers,
   progressDisplay,
   includePdfExports
 ) {
-  return;
+  if (!includePdfExports) {
+    progressDisplay.userTaskBar.complete("PDF export disabled for this run");
+    return;
+  }
+
+  logger.info("pdf", "Starting deferred PDF export after HTML and image generation");
+  progressDisplay.userTaskBar.reset(
+    "PDF Export",
+    deferredImageJobs.length,
+    `Running up to ${PDF_EXPORT_CONCURRENCY} PDF exports in parallel`
+  );
+  progressDisplay.imageBar.reset("Current Image", 1, "No pending image work");
+
+  await runWithConcurrency(deferredImageJobs, PDF_EXPORT_CONCURRENCY, async (job) => {
+    logger.info("pdf", `Exporting PDF for user ${job.userIndex}`);
+    await exportHtmlToPdf(job.htmlOutputPath, job.pdfOutputPath);
+    progressDisplay.userTaskBar.increment(`Exported PDF for user ${job.userIndex}`);
+  });
+
+  progressDisplay.userTaskBar.complete("All PDFs exported");
 }
