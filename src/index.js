@@ -142,6 +142,13 @@ async function resolveRuntimeCapabilities(generationOptions) {
   };
 }
 
+/**
+ * Confirms that Pollinations image generation is available for this run.
+ *
+ * @returns {Promise<object>} The image capability status.
+ */
 async function canGenerateImages() {
-  return;
+  await generateImageFromPrompt.canGenerateImages();
+  logger.info("images", `ComfyUI (FLUX.1-schnell) image generation is ready at ${generateImageFromPrompt.baseUrl}`);
+  return { enabled: true, warning: null };
 }
