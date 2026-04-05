@@ -176,6 +176,35 @@ async function canExportPdf() {
   }
 }
 
+/**
+ * Generates a synthetic profile image and saves it to disk.
+ *
+ * @param {object} profile - The synthetic user profile.
+ * @param {number} userIndex - The one-based user index.
+ * @param {string} imagesDirectory - The absolute output image directory.
+ * @param {object} progressDisplay - Active CLI progress bars.
+ * @returns {Promise<void>} Resolves when the image is written.
+ */
 async function generateProfileImage(profile, userIndex, imagesDirectory, progressDisplay) {
-  return;
+  const outputImagePath = path.join(imagesDirectory, `user_${userIndex}_profile.png`);
+  const { seed } = profile.visualAnchor;
+  const profileImagePrompt = [
+    "RAW photo, real person selfie-style portrait",
+    "candid close-up, casual everyday clothing, relaxed natural expression",
+    "soft natural window light, shallow depth of field, slightly blurred background",
+    "shot on iPhone 17 Pro, 4K, photorealistic, sharp facial detail",
+    `person from ${profile.hometown}`,
+    "no text, no watermark, no filters"
+  ].join(", ");
+
+  await runImageGenerationTask(progressDisplay, {
+    label: `User ${userIndex} profile image`,
+    startTask: "Generating profile image",
+    successTask: "Generated profile image",
+    prompt: profileImagePrompt,
+    outputImagePath,
+    width: 256,
+    height: 256,
+    seed
+  });
 }
