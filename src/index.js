@@ -344,12 +344,48 @@ async function exportDeferredPdfs(
   progressDisplay.userTaskBar.complete("All PDFs exported");
 }
 
+/**
+ * Generates one user's profile, posts, and HTML output.
+ *
+ * @param {object} options - Per-user generation settings.
+ * @param {number} options.userIndex - The one-based user index.
+ * @param {number} options.totalUsers - The total users in the run.
+ * @param {object} options.effectiveGenerationOptions - Active generation settings.
+ * @param {object} options.runtimeCapabilities - Enabled runtime capabilities.
+ * @param {string} options.outputRootDirectory - The output directory root.
+ * @returns {Promise<object>} Deferred work metadata for the user.
+ */
 async function generateUserBundle(options) {
+  logger.info("user", `Generating user ${options.userIndex}/${options.totalUsers}`);
+  const profile = await generateProfile(options.userIndex);
+  const posts = await generatePostsForProfile(profile, options.effectiveGenerationOptions);
+  const plannedPostImageCount = countPlannedPostImages(posts);
+
+  profile.profileImageRelativePath = options.runtimeCapabilities.includeImages
+    ? `images/user_${options.userIndex}_profile.png`
+    : null;
+  assignPlannedPostImagePaths(posts, options.userIndex, options.runtimeCapabilities.includeImages);
+
+  const htmlOutputPath = path.join(options.outputRootDirectory, `user_${options.userIndex}.html`);
+  const pdfOutputPath = path.join(options.outputRootDirectory, `user_${options.userIndex}.pdf`);
+
+  await renderProfileHtml({
+    profile,
+    posts,
+    generationWarnings: options.runtimeCapabilities.warnings,
+    outputHtmlPath: htmlOutputPath
+  });
+
+  logger.info(
+    "user",
+    `Prepared user ${options.userIndex}/${options.totalUsers}: ${posts.length} posts, ${plannedPostImageCount} post image prompts`
+  );
+
   return {
-    profile: await generateProfile(options.userIndex),
-    posts: [],
+    profile,
+    posts,
     userIndex: options.userIndex,
-    htmlOutputPath: "",
-    pdfOutputPath: ""
+    htmlOutputPath,
+    pdfOutputPath
   };
 }
