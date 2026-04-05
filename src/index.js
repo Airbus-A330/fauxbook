@@ -249,3 +249,13 @@ async function generatePostImages(posts, userIndex, imagesDirectory, progressDis
     completedPostImages += 1;
   }
 }
+
+async function generateDeferredImages(
+  deferredImageJobs,
+  imagesDirectory,
+  totalUsers,
+  progressDisplay,
+  includeImages
+) {
+  return;
+}
