@@ -25,3 +25,7 @@ const PDF_EXPORT_CONCURRENCY = Math.max(
   1,
   Number.parseInt(process.env.PDF_EXPORT_CONCURRENCY || "2", 10)
 );
+
+async function main() {
+  return;
+}
