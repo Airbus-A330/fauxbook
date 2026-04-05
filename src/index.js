@@ -152,3 +152,7 @@ async function canGenerateImages() {
   logger.info("images", `ComfyUI (FLUX.1-schnell) image generation is ready at ${generateImageFromPrompt.baseUrl}`);
   return { enabled: true, warning: null };
 }
+
+async function canExportPdf() {
+  return { enabled: false, warning: null };
+}
