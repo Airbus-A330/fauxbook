@@ -153,6 +153,25 @@ async function canGenerateImages() {
   return { enabled: true, warning: null };
 }
 
+/**
+ * Checks whether Puppeteer can launch a browser for PDF export.
+ *
+ * @returns {Promise<object>} The PDF capability status.
+ */
 async function canExportPdf() {
-  return { enabled: false, warning: null };
+  try {
+    await exportHtmlToPdf.canLaunch();
+    return {
+      enabled: true,
+      warning: null
+    };
+  } catch (error) {
+    const warning =
+      "PDF export disabled: Puppeteer could not find a Chrome/Chromium binary. HTML and JSON output will still be generated.";
+    logger.warn("pdf", warning);
+    return {
+      enabled: false,
+      warning
+    };
+  }
 }
