@@ -114,3 +114,7 @@ async function main() {
     process.exitCode = 1;
   }
 }
+
+async function resolveRuntimeCapabilities(generationOptions) {
+  return { includeImages: false, includePdfExports: false, warnings: [] };
+}
