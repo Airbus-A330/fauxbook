@@ -250,6 +250,16 @@ async function generatePostImages(posts, userIndex, imagesDirectory, progressDis
   }
 }
 
+/**
+ * Runs deferred image generation after HTML/PDF output has been created.
+ *
+ * @param {Array<object>} deferredImageJobs - Per-user image work queued during the main pass.
+ * @param {string|null} imagesDirectory - The output image directory.
+ * @param {number} totalUsers - The number of users in the run.
+ * @param {object} progressDisplay - Active CLI progress bars.
+ * @param {boolean} includeImages - Whether image generation is enabled for the run.
+ * @returns {Promise<void>} Resolves when the deferred image phase is complete.
+ */
 async function generateDeferredImages(
   deferredImageJobs,
   imagesDirectory,
@@ -257,5 +267,42 @@ async function generateDeferredImages(
   progressDisplay,
   includeImages
 ) {
-  return;
+  if (!includeImages) {
+    progressDisplay.userTaskBar.complete("All users processed");
+    progressDisplay.imageBar.complete("Image generation disabled for this run");
+    return;
+  }
+
+  logger.info("images", "Starting deferred image generation after HTML export");
+
+  for (const job of deferredImageJobs) {
+    const plannedPostImageCount = countPlannedPostImages(job.posts);
+    const totalImageTasks = 1 + plannedPostImageCount;
+
+    progressDisplay.userTaskBar.reset(
+      `Deferred Images ${job.userIndex}/${totalUsers}`,
+      totalImageTasks,
+      `Queued ${plannedPostImageCount + 1} image tasks`
+    );
+    progressDisplay.imageBar.reset("Current Image", 1, "Waiting for next deferred image task");
+
+    await generateProfileImage(
+      job.profile,
+      job.userIndex,
+      imagesDirectory,
+      progressDisplay
+    );
+    await generatePostImages(
+      job.posts,
+      job.userIndex,
+      imagesDirectory,
+      progressDisplay,
+      job.profile
+    );
+
+    progressDisplay.userTaskBar.complete("Finished deferred images for this user");
+  }
+
+  progressDisplay.userTaskBar.complete("All deferred image work finished");
+  progressDisplay.imageBar.complete("No pending image work");
 }
