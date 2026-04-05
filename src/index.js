@@ -306,3 +306,12 @@ async function generateDeferredImages(
   progressDisplay.userTaskBar.complete("All deferred image work finished");
   progressDisplay.imageBar.complete("No pending image work");
 }
+
+async function exportDeferredPdfs(
+  deferredImageJobs,
+  _totalUsers,
+  progressDisplay,
+  includePdfExports
+) {
+  return;
+}
