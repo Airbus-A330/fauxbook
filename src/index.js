@@ -26,6 +26,91 @@ const PDF_EXPORT_CONCURRENCY = Math.max(
   Number.parseInt(process.env.PDF_EXPORT_CONCURRENCY || "2", 10)
 );
 
+/**
+ * Generates the complete synthetic dataset based on CLI configuration.
+ *
+ * @returns {Promise<void>} Resolves when the pipeline completes.
+ */
 async function main() {
-  return;
+  let progressDisplay;
+
+  try {
+    // Gather all CLI settings up front so the rest of the pipeline can run deterministically.
+    const generationOptions = await promptForGenerationOptions();
+    logRunSummary(generationOptions);
+    logger.info("setup", "Preparing runtime dependencies");
+    await logLocalTextStatus();
+    const runtimeCapabilities = await resolveRuntimeCapabilities(generationOptions);
+    const effectiveGenerationOptions = {
+      ...generationOptions,
+      includeImages: generationOptions.includeImages
+    };
+    // Resolve the output folder once so every later path is derived from the same root.
+    const outputRootDirectory = path.resolve(process.cwd(), generationOptions.outputDirectoryName);
+    const outputDirectories = await createOutputDirectories(outputRootDirectory, {
+      includeImages: runtimeCapabilities.includeImages
+    });
+    const datasetEntries = new Array(generationOptions.numberOfUsers);
+    const deferredOutputJobs = new Array(generationOptions.numberOfUsers);
+    progressDisplay = createGenerationProgress(generationOptions.numberOfUsers);
+    progressDisplay.userTaskBar.reset(
+      "User Pipeline",
+      generationOptions.numberOfUsers,
+      `Running up to ${USER_GENERATION_CONCURRENCY} users in parallel`
+    );
+    progressDisplay.imageBar.reset("Current Image", 1, "Waiting for image phase");
+
+    await runWithConcurrency(
+      Array.from({ length: generationOptions.numberOfUsers }, (_, index) => index + 1),
+      USER_GENERATION_CONCURRENCY,
+      async (userIndex) => {
+        const userJob = await generateUserBundle({
+          userIndex,
+          totalUsers: generationOptions.numberOfUsers,
+          effectiveGenerationOptions,
+          runtimeCapabilities,
+          outputRootDirectory
+        });
+
+        datasetEntries[userIndex - 1] = {
+          profile: userJob.profile,
+          posts: userJob.posts
+        };
+        deferredOutputJobs[userIndex - 1] = userJob;
+        progressDisplay.userTaskBar.increment(
+          `Prepared user ${userIndex}/${generationOptions.numberOfUsers}`
+        );
+        progressDisplay.usersBar.increment(
+          `Completed user ${userIndex}/${generationOptions.numberOfUsers}`
+        );
+      }
+    );
+
+    await writeJsonFile(path.join(outputRootDirectory, "dataset.json"), datasetEntries);
+    await generateDeferredImages(
+      deferredOutputJobs,
+      outputDirectories.imagesDirectory,
+      generationOptions.numberOfUsers,
+      progressDisplay,
+      runtimeCapabilities.includeImages
+    );
+    await exportDeferredPdfs(
+      deferredOutputJobs,
+      generationOptions.numberOfUsers,
+      progressDisplay,
+      runtimeCapabilities.includePdfExports
+    );
+    progressDisplay.usersBar.complete("Dataset files written");
+    progressDisplay.stop();
+    progressDisplay = null;
+
+    logger.info("done", `Dataset created at ${outputRootDirectory}`);
+  } catch (error) {
+    if (progressDisplay) {
+      progressDisplay.stop();
+    }
+    logger.error("run", "Dataset generation failed");
+    logger.error("run", error instanceof Error ? error.message : String(error));
+    process.exitCode = 1;
+  }
 }
