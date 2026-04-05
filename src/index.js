@@ -175,3 +175,7 @@ async function canExportPdf() {
     };
   }
 }
+
+async function generateProfileImage(profile, userIndex, imagesDirectory, progressDisplay) {
+  return;
+}
