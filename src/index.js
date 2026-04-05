@@ -115,6 +115,29 @@ async function main() {
   }
 }
 
+/**
+ * Detects whether optional runtime dependencies are available and adjusts the run accordingly.
+ *
+ * @param {object} generationOptions - The requested generation settings from the CLI.
+ * @returns {Promise<object>} The enabled runtime capabilities for this run.
+ */
 async function resolveRuntimeCapabilities(generationOptions) {
-  return { includeImages: false, includePdfExports: false, warnings: [] };
+  if (generationOptions.includeImages) {
+    logger.info(
+      "images",
+      "Initializing local image generation. The first run can take several minutes."
+    );
+  }
+
+  const imageCapability = generationOptions.includeImages
+    ? await canGenerateImages()
+    : { enabled: false, warning: null };
+  const pdfCapability = await canExportPdf();
+  const warnings = [imageCapability.warning, pdfCapability.warning].filter(Boolean);
+
+  return {
+    includeImages: imageCapability.enabled,
+    includePdfExports: pdfCapability.enabled,
+    warnings
+  };
 }
