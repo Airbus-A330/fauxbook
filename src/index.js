@@ -208,3 +208,7 @@ async function generateProfileImage(profile, userIndex, imagesDirectory, progres
     seed
   });
 }
+
+async function generatePostImages(posts, userIndex, imagesDirectory, progressDisplay, profile) {
+  return;
+}
