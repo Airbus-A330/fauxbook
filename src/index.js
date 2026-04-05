@@ -141,3 +141,7 @@ async function resolveRuntimeCapabilities(generationOptions) {
     warnings
   };
 }
+
+async function canGenerateImages() {
+  return;
+}
