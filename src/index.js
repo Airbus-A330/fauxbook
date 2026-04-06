@@ -390,8 +390,29 @@ async function generateUserBundle(options) {
   };
 }
 
+/**
+ * Runs async work over a collection with a fixed concurrency limit.
+ *
+ * @template T
+ * @param {Array<T>} items - The items to process.
+ * @param {number} concurrency - The maximum number of simultaneous workers.
+ * @param {(item: T, index: number) => Promise<void>} worker - The async worker.
+ * @returns {Promise<void>} Resolves when all work has completed.
+ */
 async function runWithConcurrency(items, concurrency, worker) {
+  const activeWorkers = new Set();
+
   for (let index = 0; index < items.length; index += 1) {
-    await worker(items[index], index);
+    const workerPromise = Promise.resolve(worker(items[index], index)).finally(() => {
+      activeWorkers.delete(workerPromise);
+    });
+
+    activeWorkers.add(workerPromise);
+
+    if (activeWorkers.size >= concurrency) {
+      await Promise.race(activeWorkers);
+    }
   }
+
+  await Promise.all(activeWorkers);
 }
