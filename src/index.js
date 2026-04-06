@@ -571,3 +571,7 @@ async function logLocalTextStatus() {
     canGenerateLocalImagePrompts
   );
 }
+
+async function logOneLocalTextStatus(label, enabled, model, ollamaUrl, checker) {
+  return;
+}
