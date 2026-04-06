@@ -486,3 +486,7 @@ async function runImageGenerationTask(progressDisplay, options) {
 function countPlannedPostImages(posts) {
   return posts.filter((post) => Boolean(post.imagePrompt)).length;
 }
+
+function logRunSummary(generationOptions) {
+  return;
+}
