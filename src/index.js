@@ -487,6 +487,58 @@ function countPlannedPostImages(posts) {
   return posts.filter((post) => Boolean(post.imagePrompt)).length;
 }
 
+/**
+ * Logs a concise summary of the requested run configuration.
+ *
+ * @param {object} generationOptions - The requested generation settings.
+ * @returns {void}
+ */
 function logRunSummary(generationOptions) {
-  return;
+  logger.info("run", "Run summary");
+  logger.info(
+    "run",
+    `- ${generationOptions.numberOfUsers} users, ${generationOptions.minimumPostsPerUser}-${generationOptions.maximumPostsPerUser} posts per user`
+  );
+  logger.info(
+    "run",
+    `- images ${generationOptions.includeImages ? "enabled" : "disabled"}${generationOptions.includeImages ? ` (${generationOptions.imagePercentage}% post coverage target)` : ""}`
+  );
+  logger.info(
+    "run",
+    `- engagement metrics ${generationOptions.includeEngagementMetrics ? "enabled" : "disabled"}, output folder '${generationOptions.outputDirectoryName}'`
+  );
+  if (generationOptions.includeImages) {
+    logger.info(
+      "run",
+      `- ComfyUI (FLUX.1-schnell) image generation: profile 256px, posts 512x384px, ${generateImageFromPrompt.defaultSteps} steps @ ${generateImageFromPrompt.baseUrl}`
+    );
+  }
+  logger.info(
+    "run",
+    `- concurrency: users ${USER_GENERATION_CONCURRENCY}, PDFs ${PDF_EXPORT_CONCURRENCY}, images 1`
+  );
+  if (localBioSettings.enabled) {
+    logger.info(
+      "run",
+      `- local AI bios enabled (${localBioSettings.model} @ ${localBioSettings.ollamaUrl})`
+    );
+  } else {
+    logger.info("run", "- local AI bios disabled");
+  }
+  if (localPostSettings.enabled) {
+    logger.info(
+      "run",
+      `- local AI posts enabled (${localPostSettings.model} @ ${localPostSettings.ollamaUrl})`
+    );
+  } else {
+    logger.info("run", "- local AI posts disabled");
+  }
+  if (localImagePromptSettings.enabled) {
+    logger.info(
+      "run",
+      `- local AI image prompts enabled (${localImagePromptSettings.model} @ ${localImagePromptSettings.ollamaUrl})`
+    );
+  } else {
+    logger.info("run", "- local AI image prompts disabled");
+  }
 }
