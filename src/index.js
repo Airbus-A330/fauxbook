@@ -441,6 +441,38 @@ function assignPlannedPostImagePaths(posts, userIndex, includeImages) {
   }
 }
 
+/**
+ * Runs one tracked image generation task with detailed progress updates.
+ *
+ * @param {object} progressDisplay - Active CLI progress bars.
+ * @param {object} options - The tracked image generation task.
+ * @param {string} options.label - The label shown in the image progress bar.
+ * @param {string} options.startTask - The task description shown before generation starts.
+ * @param {string} options.successTask - The task description shown after generation completes.
+ * @param {string} options.prompt - The generation prompt.
+ * @param {string} options.outputImagePath - The destination PNG path.
+ * @param {number} options.width - Output width in pixels.
+ * @param {number} options.height - Output height in pixels.
+ * @param {number} [options.seed] - Seed for reproducible output.
+ * @returns {Promise<void>} Resolves when the image has been generated.
+ */
 async function runImageGenerationTask(progressDisplay, options) {
-  return;
+  const startedAt = Date.now();
+  logger.info("images", `${options.startTask}: ${path.basename(options.outputImagePath)}`);
+  progressDisplay.userTaskBar.setTask(options.startTask);
+  progressDisplay.imageBar.reset(options.label, 1, "Generating");
+
+  await generateImageFromPrompt(options.prompt, options.outputImagePath, {
+    width: options.width,
+    height: options.height,
+    seed: options.seed
+  });
+
+  const duration = formatDuration(Date.now() - startedAt);
+  logger.info(
+    "images",
+    `${options.successTask}: ${path.basename(options.outputImagePath)} in ${duration}`
+  );
+  progressDisplay.imageBar.complete(`${options.successTask} in ${duration}`);
+  progressDisplay.userTaskBar.increment(`${options.successTask} in ${duration}`);
 }
