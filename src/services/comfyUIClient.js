@@ -56,7 +56,7 @@ async function generateImageFromPrompt(prompt, outputImagePath, options = {}) {
         .map(([node, info]) => `${node}: ${info.errors.map(e => e.details).join(", ")}`)
         .join(" | ");
       throw new Error(
-        `ComfyUI rejected the workflow ? ${submitResponse.error?.message || "validation failed"}. ${nodeErrs}`
+        `ComfyUI rejected the workflow — ${submitResponse.error?.message || "validation failed"}. ${nodeErrs}`
       );
     }
 
