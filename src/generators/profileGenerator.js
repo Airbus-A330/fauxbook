@@ -26,6 +26,7 @@ const PET_APPEARANCES = [
   { species: "hamster", description: "a small golden hamster with a cream belly, round black eyes, and chubby cheek pouches" }
 ];
 
+
 /**
  * Creates one synthetic user profile with realistic-looking background details.
  *
