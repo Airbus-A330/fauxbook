@@ -543,6 +543,31 @@ function logRunSummary(generationOptions) {
   }
 }
 
+/**
+ * Logs whether local Ollama-backed bios and posts are available at startup.
+ *
+ * @returns {Promise<void>} Resolves after readiness checks finish.
+ */
 async function logLocalTextStatus() {
-  return;
+  await logOneLocalTextStatus(
+    "bio",
+    localBioSettings.enabled,
+    localBioSettings.model,
+    localBioSettings.ollamaUrl,
+    canGenerateLocalBio
+  );
+  await logOneLocalTextStatus(
+    "post",
+    localPostSettings.enabled,
+    localPostSettings.model,
+    localPostSettings.ollamaUrl,
+    canGenerateLocalPosts
+  );
+  await logOneLocalTextStatus(
+    "image prompt",
+    localImagePromptSettings.enabled,
+    localImagePromptSettings.model,
+    localImagePromptSettings.ollamaUrl,
+    canGenerateLocalImagePrompts
+  );
 }
