@@ -416,3 +416,7 @@ async function runWithConcurrency(items, concurrency, worker) {
 
   await Promise.all(activeWorkers);
 }
+
+function assignPlannedPostImagePaths(posts, userIndex, includeImages) {
+  return;
+}
