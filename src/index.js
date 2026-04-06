@@ -542,3 +542,7 @@ function logRunSummary(generationOptions) {
     logger.info("run", "- local AI image prompts disabled");
   }
 }
+
+async function logLocalTextStatus() {
+  return;
+}
