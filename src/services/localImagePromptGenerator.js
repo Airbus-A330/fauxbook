@@ -65,10 +65,10 @@ function buildImagePromptPrompt(options) {
   const topicHint = options.labels.pet
     ? `The image must show: ${options.profile.visualAnchor?.petAppearance || "a household pet"}, relaxed and natural.`
     : options.labels.location
-      ? `The image must show: a real-looking outdoor scene that matches the post ? street, pier, park, cafe, or neighborhood near ${options.profile.hometown}.`
+      ? `The image must show: a real-looking outdoor scene that matches the post — street, pier, park, cafe, or neighborhood near ${options.profile.hometown}.`
       : options.labels.school
         ? `The image must show: an outdoor scene near a school or campus, nostalgic and candid.`
-        : "The image must show: the specific everyday scene described in the post ? match it closely.";
+        : "The image must show: the specific everyday scene described in the post — match it closely.";
 
   return [
     "Write a photorealistic image prompt that directly matches what is described in the post below.",
