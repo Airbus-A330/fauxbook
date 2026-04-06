@@ -120,7 +120,7 @@ function downloadToFile(url, outputPath, redirectCount) {
  * @returns {Promise<void>} Always resolves.
  */
 async function canGenerateImages() {
-  // Pollinations is a free hosted API ? no local model or setup required.
+  // Pollinations is a free hosted API — no local model or setup required.
 }
 
 generateImageFromPrompt.canGenerateImages = canGenerateImages;
