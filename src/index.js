@@ -476,3 +476,7 @@ async function runImageGenerationTask(progressDisplay, options) {
   progressDisplay.imageBar.complete(`${options.successTask} in ${duration}`);
   progressDisplay.userTaskBar.increment(`${options.successTask} in ${duration}`);
 }
+
+function countPlannedPostImages(posts) {
+  return 0;
+}
