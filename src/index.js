@@ -389,3 +389,9 @@ async function generateUserBundle(options) {
     pdfOutputPath
   };
 }
+
+async function runWithConcurrency(items, concurrency, worker) {
+  for (let index = 0; index < items.length; index += 1) {
+    await worker(items[index], index);
+  }
+}
