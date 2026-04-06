@@ -315,7 +315,7 @@ function getEmojisForPost(postType) {
  * @returns {Promise<string>} The image generation prompt.
  */
 // Maps keyword patterns found in post text to a matching visual subject.
-// Checked in order ? first match wins.
+// Checked in order — first match wins.
 const POST_VISUAL_PATTERNS = [
   { words: ["bed", "sleep", "midnight", "awake", "tired", "insomnia"],
     subject: "dimly lit bedroom at night, person lying in bed, warm bedside lamp, rumpled cotton sheets, intimate and quiet" },
@@ -363,7 +363,7 @@ async function createImagePrompt(text, labels, profile) {
   const { petAppearance } = profile.visualAnchor || {};
   const lower = text.toLowerCase();
 
-  // Try Ollama first ? it reads the actual post text and generates a matched scene.
+  // Try Ollama first — it reads the actual post text and generates a matched scene.
   if (!localImagePromptsUnavailableForRun) {
     try {
       const generatedPrompt = await generateLocalImagePrompt({ text, labels, profile });
