@@ -26,6 +26,7 @@ const PDF_EXPORT_CONCURRENCY = Math.max(
   Number.parseInt(process.env.PDF_EXPORT_CONCURRENCY || "2", 10)
 );
 
+
 /**
  * Generates the complete synthetic dataset based on CLI configuration.
  *
@@ -476,6 +477,7 @@ async function runImageGenerationTask(progressDisplay, options) {
   progressDisplay.imageBar.complete(`${options.successTask} in ${duration}`);
   progressDisplay.userTaskBar.increment(`${options.successTask} in ${duration}`);
 }
+
 
 /**
  * Counts how many post images are planned for one profile.
