@@ -477,6 +477,12 @@ async function runImageGenerationTask(progressDisplay, options) {
   progressDisplay.userTaskBar.increment(`${options.successTask} in ${duration}`);
 }
 
+/**
+ * Counts how many post images are planned for one profile.
+ *
+ * @param {Array<object>} posts - The generated posts for one profile.
+ * @returns {number} The number of posts with image prompts.
+ */
 function countPlannedPostImages(posts) {
-  return 0;
+  return posts.filter((post) => Boolean(post.imagePrompt)).length;
 }
