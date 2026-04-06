@@ -417,6 +417,26 @@ async function runWithConcurrency(items, concurrency, worker) {
   await Promise.all(activeWorkers);
 }
 
+/**
+ * Assigns relative output paths to posts that are planned to receive images.
+ *
+ * @param {Array<object>} posts - The posts for one user.
+ * @param {number} userIndex - The one-based user index.
+ * @param {boolean} includeImages - Whether image generation is enabled for the run.
+ * @returns {void}
+ */
 function assignPlannedPostImagePaths(posts, userIndex, includeImages) {
-  return;
+  if (!includeImages) {
+    return;
+  }
+
+  for (let postIndex = 0; postIndex < posts.length; postIndex += 1) {
+    const post = posts[postIndex];
+
+    if (!post.imagePrompt) {
+      continue;
+    }
+
+    post.imageRelativePath = `images/user_${userIndex}_post_${postIndex + 1}.png`;
+  }
 }
