@@ -572,6 +572,28 @@ async function logLocalTextStatus() {
   );
 }
 
+/**
+ * Logs one local Ollama text-generation capability check.
+ *
+ * @param {string} label - The user-facing capability label.
+ * @param {boolean} enabled - Whether the feature is enabled.
+ * @param {string} model - The configured Ollama model.
+ * @param {string} ollamaUrl - The configured Ollama URL.
+ * @param {Function} checker - The async availability checker.
+ * @returns {Promise<void>} Resolves after logging.
+ */
 async function logOneLocalTextStatus(label, enabled, model, ollamaUrl, checker) {
-  return;
+  if (!enabled) {
+    return;
+  }
+
+  try {
+    await checker();
+    logger.info("ollama", `Local AI ${label}s are ready via Ollama (${model} @ ${ollamaUrl})`);
+  } catch (error) {
+    logger.error(
+      "ollama",
+      `Local AI ${label}s are enabled but unavailable, so fallback templates will be used. ${error.message}`
+    );
+  }
 }
