@@ -440,3 +440,7 @@ function assignPlannedPostImagePaths(posts, userIndex, includeImages) {
     post.imageRelativePath = `images/user_${userIndex}_post_${postIndex + 1}.png`;
   }
 }
+
+async function runImageGenerationTask(progressDisplay, options) {
+  return;
+}
